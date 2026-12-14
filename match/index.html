@@ -654,6 +654,15 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 @media(min-width:561px) and (max-width:1039px){.drcourt svg{max-height:min(64vh,680px)!important;max-width:calc(min(64vh,680px)*11.4/19.8)!important}}
 .mkd.art{background-size:cover;background-position:center;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}.mkd.art small,.mkd.art em{color:#fff!important;opacity:.95}.mkd.art b{color:#fff}
 .cit.plan{text-shadow:0 1px 3px rgba(0,0,0,.28)}.cit.plan .lg{text-shadow:none}
+.tb #nav{display:none!important}.tb .hd h1{font-size:28px}
+.tedc{padding:12px 14px!important}.tedh b{display:block;font-size:17px}.tedh small{display:block;font-size:12.5px;color:var(--mu);margin-top:2px;line-height:1.35}
+.tedimp{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;min-height:44px;border-radius:99px;background:var(--cd2);font-weight:600;font-size:14px;cursor:pointer;position:relative}.tedimp input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.tedl{margin-top:8px;background:transparent!important;color:var(--mu)!important;font-size:13px!important;min-height:36px!important}
+.tcard .tch{margin-bottom:14px}.tci{width:44px;height:44px;border-radius:14px}.tch b{font-size:17px;line-height:1.25}.tch small{font-size:13px;line-height:1.4}
+.tact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;margin-top:12px}.tact button,.tact1 button{min-height:48px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:600}.tact button:not(.pri),.tact1 button{background:var(--cd2);color:var(--tx)}.tact1 button{width:100%}
+.tcard .tlv{margin-top:2px}
+.shx{position:sticky;top:0;float:right;z-index:3;width:36px;height:36px;min-height:36px!important;padding:0!important;border-radius:50%;background:var(--cd2);display:grid;place-items:center;margin:-4px -4px 0 8px;color:var(--tx)}
+.shact{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;padding:6px 0 10px;background:var(--cd);margin-bottom:4px}.shact button{min-height:44px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600}.shact button:not(.pri){background:var(--cd2)}
 /* раскрытие матча и профиль */
 .dhero{border-radius:0 0 36px 36px}.phero{border-radius:32px!important}
 .dpl{background:var(--cd2);border-radius:22px}
@@ -769,7 +778,7 @@ const bar=(l,v,p,c)=>`<div class=br><div class=brh><span>${l}</span><b>${v}</b><
 const stk3=S=>{const n=S.n||1;return `<div class=stk3><i style="width:${S.p/n*100}%;background:var(--ok)"></i><i style="width:${S.z/n*100}%;background:var(--zz)"></i><i style="width:${S.e/n*100}%;background:var(--ng)"></i></div>`};
 const kv=L=>`<div class=kv>${L.map(([v,l,c])=>`<div><b class="${c||''}">${v}</b><span>${l}</span></div>`).join('')}</div>`;
 const dn=(sg,t,z)=>{const C=2*Math.PI*15.9,T=sg.reduce((a,x)=>a+x.v,0)||1;let o=0;return `<svg viewBox="0 0 36 36" width="${z}" height="${z}" style="flex:none">${sg.map(x=>{const d=x.v/T*C,r=`<circle cx="18" cy="18" r="15.9" fill="none" style="stroke:${x.c}" stroke-width="3.6" stroke-dasharray="${d} ${C-d}" stroke-dashoffset="${-o}" transform="rotate(-90 18 18)"/>`;o+=d;return r}).join('')}<text x="18" y="21" text-anchor="middle" font-size="9" font-weight="800" style="fill:var(--tx)">${t}</text></svg>`};
-const sheet=h=>{const had=$('#md .sheet:not(.out)'),org=had?null:LASTEL,r=rectOf(org);$('#md').innerHTML=`<div class=sheet onclick="if(event.target==this)clMd()"><div>${h}</div></div>`;const sh=$('#md .sheet');sh._org=org;if(had)sh.classList.add('noan');else if(r){sh.classList.add('grw');grow(sh.firstElementChild,r)}};
+const sheet=h=>{const had=$('#md .sheet:not(.out)'),org=had?null:LASTEL,r=rectOf(org);$('#md').innerHTML=`<div class=sheet onclick="if(event.target==this)clMd()"><div><button class=shx aria-label="Закрыть" onclick="TDA=0;MTDA=0;clMd()">${IC('<path d=\"M6 6l12 12M18 6L6 18\"/>',18)}</button>${h}</div></div>`;const sh=$('#md .sheet');sh._org=org;if(had)sh.classList.add('noan');else if(r){sh.classList.add('grw');grow(sh.firstElementChild,r)}};
 function clMd(){const el=$('#md').firstElementChild;if(!el||el.classList.contains('out'))return;if(!el.classList.contains('sheet')||RM()){$('#md').innerHTML='';return}const r=rectOf(el._org);el.classList.add('out');if(r){el.classList.add('shr');shrink(el.firstElementChild,r,()=>el.isConnected&&el.remove())}else setTimeout(()=>{el.isConnected&&el.remove()},210)}
 const pb=(ids,fn,cls)=>[...M.pl].filter(p=>ids.includes(p.id)).sort((a,b)=>a.num-b.num).map(p=>`<button class="${cls(p)}" onclick="${fn}('${p.id}')"><b>${esc(p.num)}</b><small>${esc(p.name)}</small></button>`).join('');
 const smooth=p=>p.map((q,i)=>{if(!i)return `M${q[0].toFixed(1)} ${q[1].toFixed(1)}`;const a=p[i-2]||p[i-1],b=p[i-1],e=p[i+1]||q,f=v=>v.toFixed(1);return `C${f(b[0]+(q[0]-a[0])/6)} ${f(b[1]+(q[1]-a[1])/6)} ${f(q[0]-(e[0]-b[0])/6)} ${f(q[1]-(e[1]-b[1])/6)} ${f(q[0])} ${f(q[1])}`}).join('');
@@ -1635,10 +1644,9 @@ function commitP(){const q=skey(),dr=sc.dr[q];if(!dr||(sc.ph=='def'&&sc.dyn))ret
 const skey=()=>sc.rot+sc.ph+(SC.nolib?'n':'');
 function schLibT(){SC.nolib=!SC.nolib;saveSC();render();toast(SC.nolib?'Без либеро — два центральных':'С либеро')}
 function roles(){const o={...(SC.r||{})},pl=[...M.pl].sort((a,b)=>a.num-b.num),W={S:'S',Opp:'OPP',O1:'OH',O2:'OH',M1:'MB',M2:'MB',L:'L'},us=()=>Object.values(o);
- if(o.L==='-')delete o.L;
  for(const k in W)if(o[k]!=='-'&&!pl.some(p=>p.id==o[k])){delete o[k];const c=pl.find(p=>p.r1==W[k]&&!us().includes(p.id));if(c)o[k]=c.id}
  for(const k in W)if(k!='L'&&!o[k]){const c=pl.find(p=>!us().includes(p.id));if(c)o[k]=c.id}return o}
-function tok(s){const R=roles();let r=C[((SL.indexOf(s)-(sc.rot-1))%6+6)%6],id=R[r];if((r=='M1'||r=='M2')&&[1,5,6].includes(s)&&R.L&&R.L!='-'&&!SC.nolib&&!(sc.ph=='srv'&&s==1)){id=R.L;r='L'}const p=pOf(id);return{r,id,num:p?p.num:'',name:p?p.name:''}}
+function tok(s){if(TLIB!==null){const r=tLine(sc.rot,sc.ph,TLIB)[s];return{r,id:'',num:'',name:''}}const R=roles();let r=C[((SL.indexOf(s)-(sc.rot-1))%6+6)%6],id=R[r];if((r=='M1'||r=='M2')&&[1,5,6].includes(s)&&!SC.nolib&&!(sc.ph=='srv'&&s==1)){id=R.L&&R.L!='-'?R.L:'';r='L'}const p=pOf(id);return{r,id,num:p?p.num:'',name:p?p.name:''}}
 function spos(){const q=skey(),q0=sc.rot+sc.ph,dy=sc.ph=='def'&&sc.dyn,dd=sc.dr[q]||{},d=dy?dd:{...(DEFPOS[q0]||{}),...((SC.std||{})[q0]||{}),...(q!=q0?((SC.pos||{})[q0]||{}):{}),...((SC.std||{})[q]||{}),...((SC.pos||{})[q]||{}),...dd},o={},bx=(d.ball||[4.5])[0],Z=bx<3?DL:bx>6?DR:DP;
  for(let s=1;s<=6;s++)o[s]=d[s]||(sc.ph=='srv'?(s==1?[8.4,10]:BP[s]):sc.ph=='def'?(dy?Z:DP)[s]:((RO[sc.rot]||{})[s]||RP[s]));
  o.ball=d.ball||(sc.ph=='srv'?[7.9,9.4]:sc.ph=='def'?[4.5,-.9]:[4.5,-1.2]);return o}
@@ -1648,7 +1656,7 @@ function setP(k,v){const q=skey();if(k=='ball'&&sc.dyn&&sc.ph=='def')sc.dr[q]={b
 
 function pickPl(role,id){const R=roles(),o=Object.keys(R).find(k=>R[k]==id&&k!=role&&id!='-');if(o)R[o]=R[role];R[role]=id;SC.r=R;saveSC();render()}
 function openPick(s){const k=tok(s),cur=roles()[k.r],pl=[...M.pl].sort((a,b)=>a.num-b.num);
- sheet(`<h2>Позиция ${RN[k.r]} · выберите игрока</h2><div class="g g4 pl">${pl.map(p=>`<button class="${cur==p.id?'on':''}" onclick="pickPl('${k.r}','${p.id}')"><b>${esc(p.num)}</b><small>${esc(p.name)}</small></button>`).join('')}</div>${k.r=='L'?`<div class=lbl style="margin-top:10px">Это либеро — он заменяет центрального в задней линии. Чтобы играть без либеро, выключите кнопку «L» рядом с ротациями.</div>`:`<button class=wide style="margin-top:10px;color:var(--ng)" onclick="pickPl('${k.r}','-')">Убрать игрока (оставить позицию)</button>`}<button class=wide style="margin-top:8px" onclick="clMd()">Закрыть</button>`)}
+ sheet(`<h2>Позиция ${RN[k.r]} · выберите игрока</h2><div class="g g4 pl">${pl.map(p=>`<button class="${cur==p.id?'on':''}" onclick="pickPl('${k.r}','${cur==p.id?'-':p.id}')"><b>${esc(p.num)}</b><small>${esc(p.name)}</small></button>`).join('')}</div><div class=lbl style="margin-top:10px">${cur&&cur!='-'?'Выбранный игрок подсвечен — нажмите на него ещё раз, чтобы снять: на схеме останется только позиция.':'Сейчас на этой позиции нет конкретного игрока — на схеме видно только позицию.'}${k.r=='L'?' Либеро заменяет центрального в задней линии; играть без либеро — кнопка «L» рядом с ротациями.':''}</div><button class=wide style="margin-top:8px" onclick="clMd()">Закрыть</button>`)}
 /* ===== Стандарт расстановок (дискета) ===== */
 const PHN={srv:'Подача',rec:'Приём',def:'Защита'};
 const bpos=(rot,ph,s)=>ph=='srv'?(s==1?[8.4,10]:BP[s]):ph=='def'?DP[s]:((RO[rot]||{})[s]||RP[s]);
@@ -1661,13 +1669,79 @@ function stdSave(){Object.entries(sc.dr||{}).forEach(([q,dr])=>{if(dr&&!(q.inclu
  SC.std=S;SC.stdR={...roles()};SC.pos={};sc.dr={};saveSC();render();toast('Все расстановки и игроки по позициям сохранены как стандарт')}
 let RSA=0;
 function rst(){const q=skey(),hasS=!!((SC.std||{})[q]),nS=Object.keys(SC.std||{}).length;
- sheet(`<h2>Сброс · Ротация ${sc.rot} · ${PHN[sc.ph]}</h2><div class=g><button onclick="rstW()">${hasS?'Вернуть сохранённый стандарт':'Отменить изменения (стандарт не сохранён)'}</button><button onclick="rstF()">Заводская расстановка для этой ротации</button>${SC.stdR?`<button onclick="rstR()">Вернуть игроков по позициям из стандарта</button>`:''}<button style="color:var(--ng)" ${nS?'':'disabled'} onclick="rstAll()">${RSA?'Нажмите ещё раз — удалить весь стандарт':'Удалить весь сохранённый стандарт'}</button><button onclick="RSA=0;clMd()">Закрыть</button></div><div class=lbl style="margin-bottom:0">Стандарт сохраняется кнопкой с дискетой — сразу для всех ротаций и фаз. Он используется как эталон в тесте расстановок.</div>`)}
+ sheet(`<h2>Сброс · Ротация ${sc.rot} · ${PHN[sc.ph]}</h2><div class=g><button onclick="rstW()">${hasS?'Вернуть сохранённый стандарт':'Отменить изменения (стандарт не сохранён)'}</button><button onclick="rstF()">Заводская расстановка для этой ротации</button>${SC.stdR?`<button onclick="rstR()">Вернуть игроков по позициям из стандарта</button>`:''}<button style="color:var(--ng)" ${nS?'':'disabled'} onclick="rstAll()">${RSA?'Нажмите ещё раз — удалить весь стандарт':'Удалить весь сохранённый стандарт'}</button><button onclick="RSA=0;clMd()">Закрыть</button></div><div class=lbl style="margin-bottom:0">Стандарт сохраняется кнопкой с дискетой — сразу для всех ротаций и фаз. Эталоны тестов настраиваются отдельно: «Схема → Тесты → Настроить».</div>`)}
 function rstR(){if(!SC.stdR)return;SC.r={...SC.stdR};saveSC();clMd();render();toast('Игроки по позициям — как в стандарте')}
 function rstW(){const q=skey();shPush();if(SC.pos)delete SC.pos[q];delete sc.dr[q];saveSC();clMd();render();toast((SC.std||{})[q]?'Возвращён сохранённый стандарт':'Изменения отменены')}
 function rstF(){const q=skey();shPush();if(SC.pos)delete SC.pos[q];if(SC.std)delete SC.std[q];delete sc.dr[q];saveSC();clMd();render();toast('Заводская расстановка')}
 function rstAll(){if(!RSA){RSA=1;rst();setTimeout(()=>RSA=0,4000);return}RSA=0;SC.std={};SC.pos={};sc.dr={};saveSC();render();toast('Сохранённый стандарт удалён')}
 
-/* ===== Тест расстановок ===== */
+/* ===== Эталоны тестов — отдельно от «Схемы» =====
+   TC.lay[rot+ph][роль] и TC.mini[rot+ph][роль] = {t:'p',p:[x,y],r:радиус} (точка) или {t:'z',z:[x0,y0,x1,y1]} (зона).
+   Координаты — наша половина 9×9, сетка y=0, лицевая y=9 (зона подачи — до y≈11). Пусто — стандарт (tDefRef). */
+let TC=(()=>{try{const o=JSON.parse(localStorage.getItem('tcfg'));return o&&typeof o=='object'?o:{}}catch(e){return{}}})(),TLIB=null,TED=null;
+if(TC.lib===undefined)TC.lib=true;
+const saveTC=()=>{TC.upd=Date.now();try{localStorage.setItem('tcfg',JSON.stringify(TC))}catch(e){toast('Не хватает места')}};
+const TPHS={lay:[['rec','Приём'],['def','Защита']],mini:[['srv','Наша подача'],['rec','Приём'],['def4','Защита · з.4'],['def3','Защита · з.3'],['def2','Защита · з.2'],['att','Нападение']]};
+const tPhB=ph=>ph.startsWith('def')?'def':ph=='att'?'def':ph;// для состава на площадке
+const tLine=(rot,ph,lib)=>{const o={};for(let s=1;s<=6;s++){let r=C[((SL.indexOf(s)-(rot-1))%6+6)%6];if((r=='M1'||r=='M2')&&[1,5,6].includes(s)&&lib&&!(ph=='srv'&&s==1))r='L';o[s]=r}return o};
+function tDefRef(mode,rot,ph,rk,s){const fr=[2,3,4].includes(s),R=GRK[rk]||rk,X0={4:0,3:3,2:6,5:0,6:3,1:6}[s],P=p=>({t:'p',p:[+p[0].toFixed(2),+p[1].toFixed(2)],r:.6}),Z=(a,b,c,d)=>({t:'z',z:[+a.toFixed(2),+b.toFixed(2),+c.toFixed(2),+d.toFixed(2)]});
+ const base=p=>(DEFPOS[rot+p]||{})[s]||bpos(rot,p,s);
+ if(mode=='lay'){if(ph=='srv')return P(base('srv'));const m=((TC.mini||{})[rot+(ph=='def'?'def3':ph)]||{})[rk];if(m)return m;return tDefRef('mini',rot,ph=='def'?'def3':ph,rk,s)}
+ if(ph=='srv'){if(s==1)return Z(0,9.05,9,11.1);return fr?Z(Math.max(-.3,X0-.4),.1,Math.min(9.3,X0+3.4),3.3):Z(Math.max(-.3,X0-.3),3.4,Math.min(9.3,X0+3.3),9)}
+ if(ph=='rec'){if(fr&&(R=='MB'||R=='OPP'||R=='S'))return Z(Math.max(-.3,X0-.3),.1,Math.min(9.3,X0+3.3),2);if(R=='S')return Z(5,.1,8.6,4);return P(base('rec'))}
+ if(ph.startsWith('def')){const sd=ph.slice(3),D=sd=='2'?DL:sd=='4'?DR:DP,p=D[s];if(fr)return p[1]<1.6?Z(p[0]-1,.1,p[0]+1,1.7):Z(p[0]-1,p[1]-.9,p[0]+1,p[1]+.9);return P(p)}
+ const p=mtAttPos(rk,s);if(R=='S')return Z(5,.1,7.3,1.7);if(fr)return Z(p[0]-1.1,p[1]-.8,p[0]+1.1,p[1]+1.1);if(R=='L'||R=='MB')return Z(1.3,3,5.9,5.3);return Z(p[0]-1.2,p[1]-.9,p[0]+1.2,p[1]+1)}
+const tRef=(mode,rot,ph,rk,s)=>((TC[mode]||{})[rot+ph]||{})[rk]||tDefRef(mode,rot,ph,rk,s);
+const tCen=R=>R.t=='z'?[+((R.z[0]+R.z[2])/2).toFixed(2),+((R.z[1]+R.z[3])/2).toFixed(2)]:R.p;
+const tDist=(a,R)=>R.t=='z'?Math.hypot(Math.max(R.z[0]-a[0],0,a[0]-R.z[2]),Math.max(R.z[1]-a[1],0,a[1]-R.z[3])):Math.hypot(a[0]-R.p[0],a[1]-R.p[1]);
+const tScoreR=(d,R)=>R.t=='z'?(d<=.2?1:tScore(d+.4)):(d<=(R.r||T_OK)?1:tScore(d-(R.r||T_OK)+T_OK));
+// --- экран настройки
+function tedOpen(mode){TED={mode,rot:1,ph:TPHS[mode][0][0],sel:null};clMd();render();scrollTo(0,0)}
+function tedClose(){TED=null;render();scrollTo(0,0)}
+function tedSet(k,v){TED[k]=v;if(k!='sel')TED.sel=null;render()}
+const tedQ=()=>TED.rot+TED.ph;
+function tedPut(rk,R){const m=TC[TED.mode]=TC[TED.mode]||{},q=tedQ();(m[q]=m[q]||{})[rk]=R}
+function tedView(){const T=TED,L=tLine(T.rot,tPhB(T.ph),TC.lib),sel=T.sel,s=sel?+Object.keys(L).find(q=>L[q]==sel):0,R=sel?tRef(T.mode,T.rot,T.ph,sel,s):null,own=sel&&((TC[T.mode]||{})[tedQ()]||{})[sel],X0={4:0,3:3,2:6,5:0,6:3,1:6};
+ const zp=s?[[`Зона ${s}`,[Math.max(-.3,X0[s]-.2),[2,3,4].includes(s)?.1:3.1,Math.min(9.3,X0[s]+3.2),[2,3,4].includes(s)?3:9]],[`Зона ${s} у сетки`,[X0[s]-.3,.1,X0[s]+3.3,1.6]],['Зона подачи',[0,9.05,9,11.1]],['Зона страховки',[1.3,3,5.9,5.3]]]:[];
+ return `<button class=bkc onclick="tedClose()">← ${t2('Тесты')}</button>
+ <section class="c tedc"><div class=tedh><b>${T.mode=='lay'?'Экспресс-тест':'Тест-игра'}</b><small>Эталоны для каждого амплуа: точка с радиусом или зона, внутри которой игрок должен быть.</small></div>
+ <div class=lbl>Ротация</div><div class="seg gbn" style="margin:0">${[1,2,3,4,5,6].map(r=>`<button class="${T.rot==r?'on':''}" onclick="tedSet('rot',${r})">${r}</button>`).join('')}</div>
+ <div class=lbl>Ситуация</div><div class=drac>${TPHS[T.mode].map(([k,n])=>`<button class="${T.ph==k?'on':''}" onclick="tedSet('ph','${k}')">${n}</button>`).join('')}</div>
+ <label class=drco style="margin-top:8px"><input type=checkbox ${TC.lib?'checked':''} onchange="TC.lib=this.checked;saveTC();TED.sel=null;render()"> Играем с либеро</label></section>
+ <section class="c tedc" style="padding:8px"><svg id=tedsv viewBox="-1.2 -2.6 11.4 14.4" style="touch-action:none;display:block;width:100%;max-height:70vh">${courtBg()}<g id=tedg></g></svg>
+ <div class=lbl style="margin:6px 6px 0">${sel?'':'Нажмите на фишку, чтобы выбрать, как задать её место. Перетаскивайте фишку или зону; у зоны тяните за белые углы.'}</div></section>
+ ${sel?`<section class="c tedc"><div class=tedh><b>${ROLE[GRK[sel]]||sel} · ${t2('зона')} ${s}</b>${own?`<small>${t2('Настроено вами')}</small>`:`<small>${t2('Стандарт — ещё не меняли')}</small>`}</div>
+ <div class="seg" style="margin:8px 0 0"><button class="${R.t=='p'?'on':''}" onclick="tedType('p')">Точка</button><button class="${R.t=='z'?'on':''}" onclick="tedType('z')">Зона</button></div>
+ ${R.t=='p'?`<div class=lbl>Допуск вокруг точки</div><div class=drac>${[.6,1,1.5,2].map(r=>`<button class="${Math.abs((R.r||.6)-r)<.01?'on':''}" onclick="tedRad(${r})">${String(r).replace('.',',')} м</button>`).join('')}</div>`:`<div class=lbl>Быстрый выбор зоны</div><div class=drac>${zp.map(([n,z],i)=>`<button onclick="tedZone(${JSON.stringify(z)})">${n}</button>`).join('')}</div>`}
+ <div class="g g2" style="margin-top:12px"><button onclick="tedReset('${sel}')">Вернуть стандарт</button><button class=pri onclick="tedSet('sel',null)">Готово</button></div></section>`:''}
+ <section class="c tedc"><div class="g g2"><button onclick="tedResetPh()">Сбросить эту ситуацию</button><button onclick="tedExport()">${IC(ICP.share,16)} Экспорт для страницы теста</button></div><label class="wide tedimp">${IC(ICP.cloud||ICP.share,16)} Загрузить файл настроек<input type=file accept=".json,application/json" onchange="tedImport(this)"></label></section>`}
+function tedDraw(){const g=$('#tedg');if(!g||!TED)return;const T=TED,L=tLine(T.rot,tPhB(T.ph),TC.lib);let zs='',tk='';
+ for(let s=1;s<=6;s++){const rk=L[s],R=tRef(T.mode,T.rot,T.ph,rk,s),c=rk=='L'?'#eab308':col('u'),on=T.sel==rk,[x,y]=tCen(R),lab=GRK[rk]||rk;
+  if(R.t=='z'){const[a,b,c2,d]=R.z;zs+=`<rect x="${a}" y="${b}" width="${c2-a}" height="${d-b}" rx=".2" fill="${c}" fill-opacity="${on?.28:.13}" stroke="${c}" stroke-width="${on?.1:.05}" stroke-dasharray="${on?'':'.25 .18'}" data-s="${s}" style="cursor:move"/>`+(on?`<circle cx="${a}" cy="${b}" r=".32" fill="#fff" stroke="${c}" stroke-width=".1" data-h="a" style="cursor:nwse-resize"/><circle cx="${c2}" cy="${d}" r=".32" fill="#fff" stroke="${c}" stroke-width=".1" data-h="b" style="cursor:nwse-resize"/>`:'')}
+  else zs+=`<circle cx="${x}" cy="${y}" r="${R.r||.6}" fill="${c}" fill-opacity="${on?.2:.1}" stroke="${c}" stroke-width=".05" stroke-dasharray=".2 .15"/>`;
+  tk+=`<g data-s="${s}" style="cursor:grab"><circle cx="${x}" cy="${y}" r=".6" fill="${c}" stroke="${on?'#ff9500':'#fff'}" stroke-width="${on?.2:.08}"/><text x="${x}" y="${y}" dy=".17" text-anchor="middle" font-size="${lab.length>2?.34:.46}" font-weight="800" fill="${fg(c)}" pointer-events="none" font-family="-apple-system,system-ui,sans-serif">${lab}</text></g>`}
+ g.innerHTML=zs+tk}
+function tedBind(){const sv=$('#tedsv');if(!sv)return;tedDraw();let d=null;const pt=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(sv.getScreenCTM().inverse());return[Math.max(-1,Math.min(10,p.x)),Math.max(-.2,Math.min(11.4,p.y))]};
+ sv.onpointerdown=e=>{if(!TED)return;const L=tLine(TED.rot,tPhB(TED.ph),TC.lib),h=e.target.closest('[data-h]'),g=e.target.closest('[data-s]');let rk=TED.sel;
+  if(h&&rk){d={h:h.dataset.h,rk}}else if(g){rk=L[+g.dataset.s];const s=+g.dataset.s,R=JSON.parse(JSON.stringify(tRef(TED.mode,TED.rot,TED.ph,rk,s)));d={rk,s,R,p0:pt(e),moved:false};if(TED.sel!=rk){TED.sel=rk;d.sel=1}}else return;
+  sv.setPointerCapture(e.pointerId);e.preventDefault()};
+ sv.onpointermove=e=>{if(!d)return;const p=pt(e),L=tLine(TED.rot,tPhB(TED.ph),TC.lib),s=+Object.keys(L).find(q=>L[q]==d.rk),R=JSON.parse(JSON.stringify(tRef(TED.mode,TED.rot,TED.ph,d.rk,s)));
+  if(d.h){if(R.t!='z')return;if(d.h=='a'){R.z[0]=Math.min(+p[0].toFixed(2),R.z[2]-.4);R.z[1]=Math.min(+p[1].toFixed(2),R.z[3]-.4)}else{R.z[2]=Math.max(+p[0].toFixed(2),R.z[0]+.4);R.z[3]=Math.max(+p[1].toFixed(2),R.z[1]+.4)}tedPut(d.rk,R);d.ch=1;tedDraw();return}
+  const dx=p[0]-d.p0[0],dy=p[1]-d.p0[1];if(!d.moved&&Math.hypot(dx,dy)<.15)return;d.moved=true;const N=JSON.parse(JSON.stringify(d.R));
+  if(N.t=='z'){N.z=[N.z[0]+dx,N.z[1]+dy,N.z[2]+dx,N.z[3]+dy].map(v=>+v.toFixed(2))}else N.p=[+(N.p[0]+dx).toFixed(2),+(N.p[1]+dy).toFixed(2)];tedPut(d.rk,N);d.ch=1;tedDraw()};
+ sv.onpointerup=sv.onpointercancel=()=>{if(!d)return;const ch=d.ch,sel=d.sel;d=null;if(ch)saveTC();if(sel||ch)render()}}
+function tedCur(){const L=tLine(TED.rot,tPhB(TED.ph),TC.lib),s=+Object.keys(L).find(q=>L[q]==TED.sel);return JSON.parse(JSON.stringify(tRef(TED.mode,TED.rot,TED.ph,TED.sel,s)))}
+function tedType(t){const R=tedCur();if(R.t==t)return;const c=tCen(R);tedPut(TED.sel,t=='p'?{t:'p',p:c,r:.6}:{t:'z',z:[c[0]-1,c[1]-1,c[0]+1,c[1]+1].map(v=>+v.toFixed(2))});saveTC();render()}
+function tedRad(r){const R=tedCur();R.r=r;tedPut(TED.sel,R);saveTC();render()}
+function tedZone(z){tedPut(TED.sel,{t:'z',z});saveTC();render()}
+function tedReset(rk){const m=(TC[TED.mode]||{})[tedQ()];if(m)delete m[rk];saveTC();render()}
+let TEDA=0;function tedResetPh(){if(!TEDA){TEDA=1;toast('Нажмите ещё раз — вернуть стандарт для всей ситуации');setTimeout(()=>TEDA=0,3000);return}TEDA=0;const m=TC[TED.mode]||{};delete m[tedQ()];saveTC();TED.sel=null;render()}
+function tedExport(){const blob=new Blob([JSON.stringify({v:2,upd:TC.upd||Date.now(),lib:TC.lib,lay:TC.lay||{},mini:TC.mini||{}})],{type:'application/json'});
+ if(DLS){DLS.save({filename:'tests.json',data:blob}).then(()=>toast('Сохранено')).catch(e=>{if(e&&e.code=='declined')return;toast('Не удалось сохранить')});return}shFile(blob,'tests.json','application/json')}
+function tcLoad(o){if(!o||typeof o!='object'||(!o.lay&&!o.mini))return false;TC={lib:o.lib!==false,lay:o.lay||{},mini:o.mini||{},upd:o.upd||Date.now()};try{localStorage.setItem('tcfg',JSON.stringify(TC))}catch(e){}return true}
+function tedImport(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{if(tcLoad(JSON.parse(r.result))){toast('Настройки загружены');render()}else toast('Неверный файл')}catch(e){toast('Неверный файл')}};r.readAsText(f)}
+
+/* ===== Экспресс-тест ===== */
 const RK={S:['S'],OPP:['Opp'],OH:['O1','O2'],MB:['M1','M2'],L:['L']},TLV=[[180,'Лёгкий'],[120,'Средний'],[60,'Сложный']],TLN=l=>(TLV.find(x=>x[0]==l)||[0,''])[1];
 let TESTS=(()=>{try{const a=JSON.parse(localStorage.getItem('tests'));return Array.isArray(a)?a:[]}catch(e){return[]}})(),tst=null,tsel={p:null,role:'OH',lvl:120},TTI=null,TDA=0;
 function saveTests(){try{localStorage.setItem('tests',JSON.stringify(TESTS))}catch(e){toast('Не хватает места для результатов')}}
@@ -1685,26 +1759,26 @@ function normT(t){if(!t||typeof t!='object'||!t.id||!t.pid||!Array.isArray(t.ste
 TESTS=TESTS.map(normT).filter(Boolean);
 const courtBg=()=>`<rect x=0 y=-2.2 width=9 height=2.2 fill="rgba(128,128,128,.14)"/><rect x=0 y=0 width=9 height=9 fill="${col('u')}" fill-opacity=".1" style="stroke:var(--mu)" stroke-width=.06 /><line x1=0 y1=3 x2=9 y2=3 stroke-dasharray=".3 .3" style="stroke:var(--mu)" stroke-width=.05 />${[1,2,3,4,5,6].map(s=>`<text transform="scale(.05)" x=${BP[s][0]*20} y=${(BP[s][1]+.6)*20} text-anchor=middle font-size=36 font-weight=800 style="fill:var(--mu)" opacity=.14>${s}</text>`).join('')}<rect x=-.5 y=-.1 width=10 height=.2 style="fill:var(--tx)"/>`;
 function tsSetup(){const pl=[...M.pl].sort((a,b)=>a.num-b.num);if(!pl.some(p=>p.id==tsel.p))tsel.p=pl[0]&&pl[0].id;const R=roles(),hasL=R.L&&R.L!='-',noStd=!Object.keys(SC.std||{}).length;
- sheet(`<h2>${IC(ICP.test,18)}Тест расстановок</h2><div class="seg" style="margin:0 0 12px"><button class=on>Тест расстановок</button><button onclick="mtSetup()">Тест мини-игра</button></div><div class=lbl style="margin-top:0">Кто проходит</div><select onchange="tsel.p=this.value">${pl.map(p=>`<option value="${p.id}" ${tsel.p==p.id?'selected':''}>${esc(p.num)} ${esc(p.name)} · ${RCD[p.r1]||''}</option>`).join('')}</select>
+ sheet(`<h2>${IC(ICP.test,18)}Экспресс-тест</h2><div class="seg" style="margin:0 0 12px"><button class=on>Экспресс-тест</button><button onclick="mtSetup()">Тест-игра</button></div><div class=lbl style="margin-top:0">Кто проходит</div><select onchange="tsel.p=this.value">${pl.map(p=>`<option value="${p.id}" ${tsel.p==p.id?'selected':''}>${esc(p.num)} ${esc(p.name)} · ${RCD[p.r1]||''}</option>`).join('')}</select>
  <div class=lbl>Амплуа</div><div class=tsr>${Object.keys(RK).map(r=>`<button class="${tsel.role==r?'on':''}" style="--rc:${RCOL[r]}" ${r=='L'&&!hasL?'disabled':''} onclick="tsel.role='${r}';tsSetup()"><b>${RCD[r]}</b><small>${ROLE[r]}</small></button>`).join('')}</div>
  <div class=lbl>Сложность — время на весь тест</div><div class=tlv>${TLV.map(([t,n])=>`<button class="${tsel.lvl==t?'on':''}" onclick="tsel.lvl=${t};tsSetup()"><b>${n}</b><small>${t/60} мин</small></button>`).join('')}</div>
  <div class=lbl>12 шагов: ротации 1–6, в каждой сначала приём, затем защита. Каждый шаг начинается с расстановки «наша подача»: переставьте фишку выбранного амплуа${tsel.role=='OH'||tsel.role=='MB'?' (если на площадке их две — обе)':''} и нажмите «Подтвердить выбор». Во время теста нет подсказок и проверки — всё в отчёте в конце. Тест сдан, если пройден в срок с точностью от 75%. Не успели — «время вышло», тест не сдан, но пройденные шаги учитываются.</div>
  ${noStd?'<div class=lkn>Стандарт не сохранён — эталоном станут текущие расстановки. Чтобы закрепить эталон, нажмите дискету на схеме.</div>':''}
  <div class="g g2" style="margin-top:12px"><button onclick="clMd()">Отмена</button><button class=pri ${pl.length?'':'disabled'} onclick="tsStart()">Вперёд</button></div>`)}
-function tsStart(){const p=pOf(tsel.p);if(!p)return toast('Выберите игрока');const steps=[];for(let r=1;r<=6;r++)for(const ph of ['rec','def']){const z=tZones(r,ph,tsel.role);steps.push({rot:r,ph,z,lb:withPh(r,ph,()=>Object.fromEntries(z.map(s=>[s,RN[tok(s).r]]))),ref:etalon(r,ph),start:etalon(r,'srv')})}
- if(steps.some(s=>!s.z.length))return toast('Для этого амплуа на схеме не назначен игрок');
+function tsStart(){const p=pOf(tsel.p);if(!p)return toast('Выберите игрока');TLIB=tsel.role=='L'?true:!!TC.lib;const steps=[];for(let r=1;r<=6;r++)for(const ph of ['rec','def']){const z=tZones(r,ph,tsel.role),L=tLine(r,ph,TLIB),Rf={},ref={},start={};for(let q=1;q<=6;q++){Rf[q]=tRef('lay',r,ph,L[q],q);ref[q]=tCen(Rf[q]);start[q]=tCen(tRef('lay',r,'srv',tLine(r,'srv',TLIB)[q],q))}steps.push({rot:r,ph,z,lb:Object.fromEntries(z.map(q=>[q,RN[L[q]]])),ref,Rf,start})}
+ if(steps.some(s=>!s.z.length)){TLIB=null;return toast('Для этого амплуа нет места на площадке — включите либеро в настройке теста')}
  tst={id:uid(),pid:p.id,pname:p.name,pnum:p.num,role:tsel.role,lvl:tsel.lvl,t0:Date.now(),i:0,steps,res:[],cur:{...steps[0].start}};
  clearInterval(TTI);TTI=setInterval(tsTick,250);tab='sch';pf=null;clMd();render();scrollTo(0,0)}
 function tsTick(){if(!tst){clearInterval(TTI);return}const rem=tst.lvl*1000-(Date.now()-tst.t0),a=$('#ttime'),b=$('#tbarf');if(a)a.textContent=fmt(rem),a.classList.toggle('lo',rem<15000);if(b)b.style.width=Math.max(0,rem/(tst.lvl*10))+'%';if(rem<=0)tsFinish('timeout')}
 function tsConfirm(){if(!tst)return;const st=tst.steps[tst.i],Q={...st.ref};st.z.forEach(s=>Q[s]=tst.cur[s]);
- const V=st.ph=='rec'?withPh(st.rot,'rec',()=>viol(Q)).filter(v=>st.z.includes(v[0])||st.z.includes(v[1])):[],vz=V.length>0;
- const zs=st.z.map(s=>{const a=tst.cur[s],r=st.ref[s],d=Math.hypot(a[0]-r[0],a[1]-r[1]);return{s,lb:st.lb[s],ref:r,ans:a,d:+d.toFixed(2),sc:vz?0:tScore(d)}});
+ const V=st.ph=='rec'?withPh(st.rot,'rec',()=>viol(Q)).filter(v=>st.z.includes(v[0])||st.z.includes(v[1])):[],vz0=V.length>0;
+ const zs0=st.z.map(s=>{const a=tst.cur[s],R=st.Rf[s],r=st.ref[s],d=tDist(a,R);return{s,lb:st.lb[s],ref:r,R,ans:a,d:+d.toFixed(2),sc:tScoreR(d,R)}}),vz=vz0&&zs0.some(z=>z.sc<1),zs=zs0.map(z=>({...z,sc:vz?0:z.sc}));
  tst.res.push({rot:st.rot,ph:st.ph,zones:zs,viol:vz,vtxt:V.map(v=>{const L=z=>(st.lb[z]||RN[withPh(st.rot,'rec',()=>tok(z).r)])+` (з.${z})`;return /вертик/.test(v[2])?`${L(v[1])} стоит ближе к сетке, чем ${L(v[0])} — нарушен порядок «передняя–задняя линия»`:`${L(v[0])} стоит не левее ${L(v[1])} — нарушен порядок слева направо`}),score:+(zs.reduce((a,z)=>a+z.sc,0)/zs.length).toFixed(2)});
  tst.i++;if(tst.i>=tst.steps.length)return tsFinish('done');tst.cur={...tst.steps[tst.i].start};render()}
 function tsFinish(status){clearInterval(TTI);TTI=null;if(!tst)return;const used=Math.min(tst.lvl,Math.round((Date.now()-tst.t0)/1000)),total=tst.res.reduce((a,r)=>a+r.score,0);
  const rec={id:tst.id,pid:tst.pid,pname:tst.pname,pnum:tst.pnum,role:tst.role,lvl:tst.lvl,date:Date.now(),used,status,steps:tst.res,n:12,total:+total.toFixed(2),pct:Math.round(total/12*100)};
- TESTS=[rec,...TESTS];saveTests();tst=null;render();tsReport(rec.id);if(status=='timeout')toast('Время вышло')}
-function tsAbort(){if(!tsAbort.arm){tsAbort.arm=1;toast('Нажмите ещё раз, чтобы прервать — результат не сохранится');setTimeout(()=>tsAbort.arm=0,3000);return}tsAbort.arm=0;clearInterval(TTI);tst=null;render()}
+ TESTS=[rec,...TESTS];saveTests();tst=null;TLIB=null;render();tsReport(rec.id);if(status=='timeout')toast('Время вышло')}
+function tsAbort(){if(!tsAbort.arm){tsAbort.arm=1;toast('Нажмите ещё раз, чтобы прервать — результат не сохранится');setTimeout(()=>tsAbort.arm=0,3000);return}tsAbort.arm=0;clearInterval(TTI);tst=null;TLIB=null;render()}
 function tsView(){const st=tst.steps[tst.i],rem=Math.max(0,tst.lvl*1000-(Date.now()-tst.t0)),p=pOf(tst.pid)||{name:tst.pname};
  return `<section class="c tsx" style="--rc:${RCOL[tst.role]||'#64748b'}"><div class=tsh><div style="min-width:0"><span class=tsc><i></i>${ROLE[tst.role]} · ${esc(p.name)} · ${TLN(tst.lvl)}</span><b>Ротация ${st.rot} · ${PHN[st.ph]}</b></div><div class="ttm ${rem<15000?'lo':''}" id=ttime>${fmt(rem)}</div></div><div class=tbar><i id=tbarf style="width:${rem/(tst.lvl*10)}%"></i></div><div class=tdots>${tst.steps.map((x,i)=>`<i class="${i<tst.i?'td1':i==tst.i?'tc1':''}"></i>`).join('')}</div></section>
  <section class=c style="padding:10px"><svg id=tsv viewBox="-1.2 -2.6 11.4 14.4">${courtBg()}<g id=ttk></g></svg><div class=lbl style="margin:8px 4px 2px">Шаг ${tst.i+1} из 12. Перетащите фишку ${RCD[tst.role]} туда, где она должна стоять ${st.ph=='rec'?'на приёме':'в защите'}.</div></section>
@@ -1716,18 +1790,17 @@ function bindTest(){const sv=$('#tsv');if(!sv)return;let d=null;const pt=e=>{con
  sv.onpointerup=sv.onpointercancel=()=>{d=null}}
 function tsMini(st,i){const rot=(i>>1)+1,ph=i%2?'def':'rec';if(!st)return `<div class="tm0 nd"><div class=tml>Р${rot} · ${PHN[ph]}</div><div class=tmn>не пройден</div></div>`;
  const c=st.viol?'var(--ng)':st.score>=.9?'var(--ok)':st.score>=.6?'var(--zz)':'var(--ng)',cl2=v=>Math.max(-.5,Math.min(9.5,v));
- return `<div class=tm0><div class=tml>Р${rot} · ${PHN[ph]}<b style="color:${c}">${st.score.toFixed(1)}</b></div><svg viewBox="-0.7 -0.9 10.4 10.8" aria-hidden=true><rect x=0 y=0 width=9 height=9 rx=.2 style="fill:var(--cd2);stroke:var(--ln)" stroke-width=.08 /><line x1=-.5 y1=0 x2=9.5 y2=0 style="stroke:var(--tx)" stroke-width=.18 /><line x1=0 y1=3 x2=9 y2=3 style="stroke:var(--mu)" stroke-width=.05 stroke-dasharray=".25 .25"/>${st.zones.map(z=>{const ax=cl2(z.ans[0]),ay=cl2(z.ans[1]),[rx,ry]=z.ref;return `<circle cx="${rx}" cy="${ry}" r="${T_ZERO}" fill=none style="stroke:var(--ng)" stroke-opacity=".35" stroke-width=".06" stroke-dasharray=".2 .2"/><circle cx="${rx}" cy="${ry}" r="${T_OK}" style="fill:var(--ok)" fill-opacity=".22"/><circle cx="${rx}" cy="${ry}" r=".5" fill=none style="stroke:var(--tx)" stroke-opacity=".55" stroke-width=".09" stroke-dasharray=".2 .15"/><line x1="${rx}" y1="${ry}" x2="${ax}" y2="${ay}" style="stroke:${c}" stroke-width=".09"/><circle cx="${ax}" cy="${ay}" r=".45" style="fill:${c}"/>`}).join('')}</svg>${st.viol?'<div class=tmv>ошибка расстановки</div>':`<div class=tmd>${st.zones.map(z=>z.d.toFixed(1)+' м').join(' · ')}</div>`}</div>`}
+ return `<div class=tm0><div class=tml>Р${rot} · ${PHN[ph]}<b style="color:${c}">${st.score.toFixed(1)}</b></div><svg viewBox="-0.7 -0.9 10.4 10.8" aria-hidden=true><rect x=0 y=0 width=9 height=9 rx=.2 style="fill:var(--cd2);stroke:var(--ln)" stroke-width=.08 /><line x1=-.5 y1=0 x2=9.5 y2=0 style="stroke:var(--tx)" stroke-width=.18 /><line x1=0 y1=3 x2=9 y2=3 style="stroke:var(--mu)" stroke-width=.05 stroke-dasharray=".25 .25"/>${st.zones.map(z=>{const ax=cl2(z.ans[0]),ay=cl2(z.ans[1]),[rx,ry]=z.ref;if(z.R&&z.R.t=='z'){const[a,b,c2,d]=z.R.z,nx=Math.max(a,Math.min(c2,ax)),ny=Math.max(b,Math.min(d,ay));return `<rect x="${a}" y="${b}" width="${c2-a}" height="${d-b}" rx=".2" style="fill:var(--ok);stroke:var(--ok)" fill-opacity=".2" stroke-width=".07" stroke-dasharray=".22 .16"/>${z.d>.05?`<line x1="${nx}" y1="${ny}" x2="${ax}" y2="${ay}" style="stroke:${c}" stroke-width=".09"/>`:''}<circle cx="${ax}" cy="${ay}" r=".45" style="fill:${c}"/>`}return `<circle cx="${rx}" cy="${ry}" r="${T_ZERO}" fill=none style="stroke:var(--ng)" stroke-opacity=".35" stroke-width=".06" stroke-dasharray=".2 .2"/><circle cx="${rx}" cy="${ry}" r="${T_OK}" style="fill:var(--ok)" fill-opacity=".22"/><circle cx="${rx}" cy="${ry}" r=".5" fill=none style="stroke:var(--tx)" stroke-opacity=".55" stroke-width=".09" stroke-dasharray=".2 .15"/><line x1="${rx}" y1="${ry}" x2="${ax}" y2="${ay}" style="stroke:${c}" stroke-width=".09"/><circle cx="${ax}" cy="${ay}" r=".45" style="fill:${c}"/>`}).join('')}</svg>${st.viol?'<div class=tmv>ошибка расстановки</div>':`<div class=tmd>${st.zones.map(z=>z.d.toFixed(1)+' м').join(' · ')}</div>`}</div>`}
 function tsReport(id){const r=TESTS.find(x=>x.id==id);if(!r)return;const p=pOf(r.pid)||{id:r.pid,name:r.pname,num:r.pnum,r1:r.role},done=r.steps.length,vio=r.steps.filter(x=>x.viol).length,ok=r.status=='done',V=r.steps.filter(x=>x.viol);
- sheet(`<h2>${IC(ICP.test,18)}Отчёт · тест расстановок</h2><div class=prw style="--rc:${RCOL[r.role]||'#64748b'};cursor:default;border:0;padding-top:0">${avn(p)}<span class=rinfo><b>${esc(r.pname)}<span class=chp>${RCD[r.role]||''}</span></b><small>${new Date(r.date).toLocaleString(LOC(),{dateStyle:'medium',timeStyle:'short'})} · ${TLN(r.lvl)} · ${fmt(r.used*1000)} из ${fmt(r.lvl*1000)}</small></span><span class="pill ${tPass(r)?'on':''}" style="${tPass(r)?'':'background:var(--ngb);color:var(--ng)'}">${tPass(r)?'Сдан':'Не сдан'}<small style="color:inherit">${tWhy(r)}</small></span></div>
+ sheet(`<h2>${IC(ICP.test,18)}Отчёт · экспресс-тест</h2><div class=shact><button class=pri onclick="tsShare('${id}')">${IC(ICP.share,16)} Поделиться</button><button style="color:var(--ng)" onclick="tsDel('${id}')">${TDA?'Ещё раз — удалить':'Удалить'}</button></div><div class=prw style="--rc:${RCOL[r.role]||'#64748b'};cursor:default;border:0;padding-top:0">${avn(p)}<span class=rinfo><b>${esc(r.pname)}<span class=chp>${RCD[r.role]||''}</span></b><small>${new Date(r.date).toLocaleString(LOC(),{dateStyle:'medium',timeStyle:'short'})} · ${TLN(r.lvl)} · ${fmt(r.used*1000)} из ${fmt(r.lvl*1000)}</small></span><span class="pill ${tPass(r)?'on':''}" style="${tPass(r)?'':'background:var(--ngb);color:var(--ng)'}">${tPass(r)?'Сдан':'Не сдан'}<small style="color:inherit">${tWhy(r)}</small></span></div>
  <div class="rg4" style="grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 0 10px"><div>${ring1(r.pct,'var(--ac)',70)}<b style="color:var(--ac)">Точность</b><small>${r.total.toFixed(1)} из 12 баллов</small></div><div>${ring1(Math.round(done/12*100),'#34c759',70)}<b style="color:#34c759">Пройдено</b><small>${done} из 12 шагов</small></div><div>${ring1(done?Math.round(vio/done*100):0,'#ff3b30',70)}<b style="color:#ff3b30">Нарушения</b><small>${vio} шаг(ов)</small></div></div>
  <div class=tgrid>${Array.from({length:12},(_,i)=>tsMini(r.steps[i],i)).join('')}</div>
  ${V.length?`<div class=tvl><b>${IC(ICP.err,16)}Ошибки в расстановке</b>${V.map(x=>`<div><span>Р${x.rot} · ${PHN[x.ph]}</span>${esc((x.vtxt||[]).join('; '))}</div>`).join('')}</div>`:''}
- <div class=lbl>Пунктир — эталон, заливка — ответ. Зелёный круг — допуск 0,6 м (≈7% площадки) = 1 балл; дальше балл снижается равномерно с шагом 0,1 и от 1,8 м (красный пунктир) равен 0. Нарушение расстановки на приёме — 0 за шаг. Тест сдан, если пройден в срок с точностью от 75%.</div>
- <button class="pri wide" style="margin-bottom:8px" onclick="tsShare('${id}')">${IC(ICP.share,17)} Поделиться результатом</button><div class="g g2"><button style="color:var(--ng)" onclick="tsDel('${id}')">${TDA?'Ещё раз — удалить':'Удалить результат'}</button><button onclick="TDA=0;clMd()">Закрыть</button></div>`)}
+ <div class=lbl>Пунктир — эталон, заливка — ответ. Зелёный круг — допуск 0,6 м (≈7% площадки) = 1 балл; дальше балл снижается равномерно с шагом 0,1 и от 1,8 м (красный пунктир) равен 0. Нарушение расстановки на приёме — 0 за шаг. Тест сдан, если пройден в срок с точностью от 75%.</div>`)}
 const TSC={'--cd2':'#f2f2f5','--ln':'#d8d8de','--tx':'#1c1c1e','--mu':'#8e8e93','--ng':'#ff3b30','--ok':'#34c759','--zz':'#ff9f0a'};
 function tsSvg(st,i){const h=tsMini(st,i),m=/<svg[\s\S]*?<\/svg>/.exec(h);if(!m)return null;return m[0].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="400" height="415" ').replace(/var\((--\w+)\)/g,(a,k)=>TSC[k]||'#888').replace(/aria-hidden=true/,'').replace(/(\s[\w-]+)=([^"\s>]+)/g,'$1="$2"')}
 async function tsShare(id){const r=TESTS.find(x=>x.id==id);if(!r)return;clMd();const K=shK(3600),{t,F,tx,x,box,W,P0,IW,INK,MU}=K,done=r.steps.length,V=r.steps.filter(q=>q.viol),pass=tPass(r),p=pOf(r.pid)||{id:r.pid,name:r.pname,num:r.pnum,r1:r.role};
- K.cap=t('Тест расстановок')+' · '+(RCD[r.role]||'');K.head(r.pname,[`${t(pass?'Сдан':'Не сдан')} · ${t(tWhy(r))}`,pass?'#248a3d':'#e5342b'],new Date(r.date).toLocaleDateString(LOC()));
+ K.cap=t('Экспресс-тест')+' · '+(RCD[r.role]||'');K.head(r.pname,[`${t(pass?'Сдан':'Не сдан')} · ${t(tWhy(r))}`,pass?'#248a3d':'#e5342b'],new Date(r.date).toLocaleDateString(LOC()));
  K.tiles([['Точность',r.pct+'%',`${r.total.toFixed(1)} ${t('из')} 12 ${t('баллов')}`,'#2E4099'],['Пройдено',`${done}/12`,t('шагов'),'#34c759'],['Нарушения',V.length,t('ошибки расстановки'),'#ff3b30'],['Время',fmt(r.used*1000),`${t('из')} ${fmt(r.lvl*1000)} · ${t(TLN(r.lvl))}`,'#ff9f0a']],4);
  const cols=3,g=20,cw=(IW-g*(cols-1))/cols,ch=cw*1.04+92;
  for(let i=0;i<12;i++){const st=r.steps[i],X=P0+(i%cols)*(cw+g),Y=K.Y+Math.floor(i/cols)*(ch+g),rot=(i>>1)+1,ph=i%2?'def':'rec';box(X,Y,cw,ch,30,'#fff');
@@ -1832,6 +1905,41 @@ const DICT=`Схема|Schemat|Lineup
 Календарь|Kalendarz|Calendar
 Неделя|Tydzień|Week
 Месяц|Miesiąc|Month
+Настроить|Ustaw|Set up
+Начать|Start|Start
+Последние результаты|Ostatnie wyniki|Recent results
+Поделиться|Udostępnij|Share
+Удалить|Usuń|Delete
+Настроить расстановки|Ustaw pozycje|Set up positions
+Настроить расстановки (для тренера)|Ustaw pozycje (dla trenera)|Set up positions (for the coach)
+Настройка эталонов|Ustawienia wzorców|Reference setup
+Играем с либеро|Gramy z libero|Play with a libero
+Точка|Punkt|Point
+Зона|Strefa|Zone
+Допуск вокруг точки|Tolerancja wokół punktu|Tolerance around the point
+Быстрый выбор зоны|Szybki wybór strefy|Quick zone choice
+Вернуть стандарт|Przywróć domyślne|Restore default
+Сбросить эту ситуацию|Resetuj tę sytuację|Reset this situation
+Экспорт для страницы теста|Eksport dla strony testu|Export for the test page
+Загрузить файл настроек|Wczytaj plik ustawień|Load settings file
+Настроено вами|Ustawione przez ciebie|Set by you
+Стандарт — ещё не меняли|Domyślne — bez zmian|Default — not changed yet
+Тип игрока на этой позиции|Typ zawodnika na tej pozycji|Player type at this position
+Универсал|Uniwersalny|Universal
+С либеро|Z libero|With libero
+Без либеро|Bez libero|No libero
+Ситуация|Sytuacja|Situation
+Зона подачи|Strefa zagrywki|Serving zone
+Зона страховки|Strefa asekuracji|Cover zone
+Настройки загружены|Ustawienia wczytane|Settings loaded
+Неверный файл|Nieprawidłowy plik|Invalid file
+Тест по расстановкам|Test ustawień|Lineup test
+Кто проходит|Kto zdaje|Who is taking it
+Мои результаты|Moje wyniki|My results
+Введите имя|Wpisz imię|Enter your name
+Имя и фамилия|Imię i nazwisko|Name and surname
+Страница теста для игроков|Strona testu dla zawodniczek|Test page for players
+Экспорт расстановок для теста|Eksport ustawień do testu|Export lineups for the test
 Замена|Zmiana|Substitution
 выходит|wchodzi|comes in
 уходит на скамейку|schodzi na ławkę|goes to the bench
@@ -1849,11 +1957,11 @@ const DICT=`Схема|Schemat|Lineup
 Для анимации нужно хотя бы 2 шага|Animacja wymaga co najmniej 2 kroków|An animation needs at least 2 steps
 Не удалось собрать GIF|Nie udało się utworzyć GIF|Couldn't build the GIF
 Тесты|Testy|Tests
-Тест мини-игра|Test mini-gra|Mini-game test
-Тесты мини-игра|Testy mini-gra|Mini-game tests
-Отчёт · тест мини-игра|Raport · test mini-gra|Report · mini-game test
-Пройти тест расстановок|Rozpocznij test ustawień|Take the lineup test
-Начать мини-игру|Rozpocznij mini-grę|Start mini-game
+Тест-игра|Test-gra|Game test
+Тесты-игры|Testy-gry|Game tests
+Отчёт · тест-игра|Raport · test-gra|Report · game test
+Пройти экспресс-тест|Rozpocznij test ekspresowy|Take the express test
+Начать тест-игру|Rozpocznij test-grę|Start the game test
 Ситуация|Sytuacja|Situation
 Мы подаём|Serwujemy|We serve
 Соперник подаёт|Rywal serwuje|Opponent serves
@@ -1942,7 +2050,7 @@ const DICT=`Схема|Schemat|Lineup
 Сетбол у нас|Piłka setowa dla nas|Our set point
 Сетбол соперника|Piłka setowa rywala|Opponent's set point
 ВЫ|TY|YOU
-Отчёт · тест мини-игра|Raport · test meczowy|Report · match test
+Отчёт · тест-игра|Raport · test-gra|Report · game test
 моментов|momentów|moments
 точность|dokładność|accuracy
 счёт|wynik|score
@@ -2145,7 +2253,7 @@ const DICT=`Схема|Schemat|Lineup
 Все расстановки и игроки по позициям сохранены как стандарт|Wszystkie ustawienia i zawodnicy zapisani jako standard|All layouts and players per position saved as standard
 Поделиться результатом|Udostępnij wynik|Share result
 Поделиться тестом|Udostępnij test|Share test
-Тест расстановок|Test ustawień|Layout test
+Экспресс-тест|Test ekspresowy|Express test
 баллов|punktów|points
 шагов|kroków|steps
 ошибки расстановки|błędy ustawienia|lineup faults
@@ -2257,7 +2365,7 @@ JSON матча для импорта или выгруженные данные
 Сброс расстановок|Reset ustawień|Reset layouts
 Сброс|Reset|Reset
 Амплуа|Pozycja|Role
-Тест расстановок|Test ustawień|Layout test
+Экспресс-тест|Test ekspresowy|Express test
 12 шагов: ротации 1–6, в каждой сначала приём, затем защита. Каждый шаг начинается с расстановки «наша подача»: переставьте фишку выбранного амплуа|12 kroków: ustawienia 1–6, w każdym najpierw przyjęcie, potem obrona. Każdy krok zaczyna się od ustawienia „nasza zagrywka”: przestaw pionek wybranej pozycji|12 steps: rotations 1–6, in each first receive, then defense. Each step starts from the “our serve” layout: move the token of the chosen role
  (если на площадке их две — обе)| (jeśli na boisku są dwie — obie)| (if there are two on court — both)
  и нажмите «Подтвердить выбор». Во время теста нет подсказок и проверки — всё в отчёте в конце. Тест сдан, если пройден в срок с точностью от 75%. Не успели — «время вышло», тест не сдан, но пройденные шаги учитываются.| i naciśnij „Potwierdź wybór”. W trakcie testu nie ma podpowiedzi ani sprawdzania — wszystko w raporcie na końcu. Test zaliczony, jeśli ukończony w czasie z dokładnością od 75%. Nie zdążysz — „czas minął”, test niezaliczony, ale ukończone kroki się liczą.| and press “Confirm choice”. There are no hints or checks during the test — everything is in the report at the end. The test is passed if finished in time with at least 75% accuracy. Out of time — “time is up”, test failed, but completed steps count.
@@ -2961,11 +3069,11 @@ MVP сетов|MVP setów|Set MVPs
 Заводская расстановка для этой ротации|Ustawienie fabryczne dla tej rotacji|Factory formation for this rotation
 Удалить весь сохранённый стандарт|Usuń cały zapisany standard|Delete the entire saved standard
 Нажмите ещё раз — удалить весь стандарт|Kliknij ponownie — usuń cały standard|Tap again to delete the whole standard
-Стандарт сохраняется кнопкой с дискетой — сразу для всех ротаций и фаз. Он используется как эталон в тесте расстановок.|Standard zapisuje przycisk z dyskietką — od razu dla wszystkich rotacji i faz. Jest wzorcem w teście ustawień.|The floppy button saves the standard for all rotations and phases at once. It is the reference for the formation test.
+Стандарт сохраняется кнопкой с дискетой — сразу для всех ротаций и фаз. Эталоны тестов настраиваются отдельно: «Схема → Тесты → Настроить».|Standard zapisuje przycisk z dyskietką — od razu dla wszystkich rotacji i faz. Jest wzorcem w teście ustawień.|The floppy button saves the standard for all rotations and phases at once. It is the reference for the formation test.
 Возвращён стандарт|Przywrócono standard|Standard restored
 Заводская расстановка|Ustawienie fabryczne|Factory formation
 Сохранённый стандарт удалён|Zapisany standard usunięty|Saved standard deleted
-Тест расстановок|Test ustawień|Formation test
+Экспресс-тест|Test ekspresowy|Express test
 Кто проходит|Kto zdaje|Who takes it
 Сложность — время на весь тест|Trudność — czas na cały test|Difficulty — time for the whole test
 Средний|Średni|Medium
@@ -2985,7 +3093,7 @@ MVP сетов|MVP setów|Set MVPs
 туда, где она должна стоять|tam, gdzie powinien stać|to where it should stand
 на приёме|przy przyjęciu|on reception
 в защите|w obronie|in defense
-Отчёт · тест расстановок|Raport · test ustawień|Report · formation test
+Отчёт · экспресс-тест|Raport · test ekspresowy|Report · express test
 Сдан|Zdany|Passed
 Не сдан|Niezdany|Failed
 в срок|w czasie|on time
@@ -3086,7 +3194,7 @@ const i18nObs=new MutationObserver(ms=>{if(!RX.length)return;for(const m of ms){
 
 /* ===== Переходы между экранами ===== */
 function enter(dir){const a=$('#app');if(!a)return;a.classList.remove('enter','enterL','enterR');void a.offsetWidth;a.classList.add(dir>0?'enterR':dir<0?'enterL':'enter');clearTimeout(enter.t);enter.t=setTimeout(()=>a.classList.remove('enter','enterL','enterR'),900)}
-function go(k,dir){arm=false;const sub=!!(pf||ed||addF||DET);if(k=='live'&&tab=='live'&&REC&&!sub){return vt(()=>{REC=false;render();scrollTo(0,0)},{k:'back'})}const same=tab==k&&!sub;if(same){scrollTo({top:0,behavior:'smooth'});return}
+function go(k,dir){if(BUILD=='test')return;arm=false;const sub=!!(pf||ed||addF||DET);if(k=='live'&&tab=='live'&&REC&&!sub){return vt(()=>{REC=false;render();scrollTo(0,0)},{k:'back'})}const same=tab==k&&!sub;if(same){scrollTo({top:0,behavior:'smooth'});return}
  if(dir==null){const a=TABS.findIndex(t=>t[0]==tab),b=TABS.findIndex(t=>t[0]==k);dir=b>a?1:-1}const ch=()=>{pf=null;ed=null;addF=false;NAV=[];if(DET)closeDet(1);tab=k;render();scrollTo(0,0)};if(VTOK())vt(ch,{k:dir>0?'next':'prev'});else{ch();enter(dir)}}
 /* ===== Жесты: свайп от края — назад, свайп по экрану — соседний раздел; клавиатура ===== */
 // Где мы «внутри»: шторка, раскрытый матч, профиль/редактор, запись матча. Назад — на главный экран раздела
@@ -3232,7 +3340,7 @@ function drTok(it,ac,dm){ac=ac||{act:it.act,sub:it.sub};
  if(INV.includes(it.t))return drInv(it);
  const p=it.pid&&pOf(it.pid),md=p&&dm&&!isCo(it);
  let lab=isCo(it)?(it.lab||'Т'):(it.lab||(p?String(p.num):''));
- if(md)lab=dm=='rn'?(it.rk?GRK[it.rk]:(RCD[p.r1]||it.lab||String(p.num))):String(p.num);
+ if(md)lab=dm=='rn'?(it.rk?gLab(it):(RCD[p.r1]||it.lab||String(p.num))):String(p.num);
  const fs=String(lab).length>2?.32:String(lab).length>1?.42:.56,FF='font-family="-apple-system,system-ui,sans-serif"';
  const c=tmCol(it.tm),a=DACT[ac.act]||DACT.none,g=subG(ac.act,ac.sub),av=md&&dm=='av'?AV[p.id]:null;
  let h;
@@ -3245,17 +3353,20 @@ function drTok(it,ac,dm){ac=ac||{act:it.act,sub:it.sub};
  if(p&&(md||it.lab)){const nm=String(p.name||'').split(/\s+/)[0].slice(0,11);h+=`<text y="1.02" text-anchor="middle" font-size=".34" font-weight="700" style="fill:var(--tx);stroke:var(--cd)" stroke-width=".07" stroke-linejoin="round" paint-order="stroke" ${FF}>${esc(nm)}</text>`}
  return ac.act=='wait'?`<g opacity=".5">${h}</g>`:h}
 // --- игровая доска 6×6 (5-1): те же шаги, мяч и анимация, что в упражнениях
-const GRK={S:'S',M1:'MB',M2:'MB',O1:'OH',O2:'OH',Opp:'OPP',L:'L'};
+const GRK={S:'S',S2:'S',M1:'MB',M2:'MB',O1:'OH',O2:'OH',Opp:'OPP',L:'L'};
+if(!ROLE.UNI)ROLE.UNI='Универсал';if(!RCOL.UNI)RCOL.UNI='#14b8a6';if(!RCD.UNI)RCD.UNI='UNI';
+// системы: порядок по зонам как в C (5-1); в 4-2 и 6-2 вместо диагонального — второй связующий
+const GSYS={'5-1':C,'4-2':['S','M1','O1','S2','M2','O2'],'6-2':['S','M1','O1','S2','M2','O2']},gOrd=D=>GSYS[(D&&D.g&&D.g.sys)||'5-1']||C,gLab=it=>it.rt||GRK[it.rk]||it.lab;
 const DISPN=[['nn','№ и имя'],['rn','Амплуа и имя'],['av','Аватар и имя']];
 const plR=(n,a,b,c)=>{const m=n%10,h=n%100;return m==1&&h!=11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
 const plW=(n,ru,pl,en)=>LNG=='en'?(n==1?en[0]:en[1]):LNG=='pl'?(n==1?pl[0]:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?pl[1]:pl[2]):plR(n,...ru);
 const drNm=it=>{const p=it.pid&&pOf(it.pid);return p?p.name:(it.side=='o'?t2('Соперник')+' · ':'')+(it.full||it.lab||(isCo(it)?'Тренер':'Игрок'))};
-function gMk(){const R=roles(),it=o=>({id:uid(),t:'p',x:4.5,y:13,act:'none',sub:'',...o});
- return [...[...C,'L'].map(rk=>it({side:'u',rk,lab:GRK[rk],full:ROLE[GRK[rk]],tm:rk=='L'?'c':'a',pid:R[rk]&&R[rk]!='-'?R[rk]:''})),...C.map(rk=>it({side:'o',rk,lab:GRK[rk],full:ROLE[GRK[rk]],tm:'d'}))]}
+function gMk(sys){const O=GSYS[sys||'5-1']||C,it=o=>({id:uid(),t:'p',x:4.5,y:13,act:'none',sub:'',...o});
+ return [...[...O,'L'].map(rk=>it({side:'u',rk,lab:GRK[rk],full:ROLE[GRK[rk]],tm:rk=='L'?'c':'a',pid:''})),...C.map(rk=>it({side:'o',rk,lab:GRK[rk],full:ROLE[GRK[rk]],tm:'d'}))]}
 function gApply(D){const g=D.g,us=g.srv=='u',S0=D.steps[0];S0.p=S0.p||{};
- const slotRk=(r,s)=>C[((SL.indexOf(s)-(r-1))%6+6)%6];
- const place=(rot,serving)=>{const o={};for(let s=1;s<=6;s++)o[slotRk(rot,s)]=[s,serving?(s==1?[8.4,9.6]:BP[s]):((RO[rot]||{})[s]||RP[s])];return o};
- const U=place(g.rot||1,us),O=place(g.orot||1,!us);let libIn=null;
+ const O0=gOrd(D),s51=!g.sys||g.sys=='5-1',slotRk=(r,s,o)=>(o||C)[((SL.indexOf(s)-(r-1))%6+6)%6];
+ const place=(rot,serving,o,ro)=>{const q={};for(let s=1;s<=6;s++)q[slotRk(rot,s,o)]=[s,serving?(s==1?[8.4,9.6]:BP[s]):((ro?(RO[rot]||{})[s]:0)||RP[s])];return q};
+ const U=place(g.rot||1,us,O0,s51),O=place(g.orot||1,!us,C,1);let libIn=null;
  if(g.lib)['M1','M2'].forEach(rk=>{const s=U[rk][0];if([1,5,6].includes(s)&&!(us&&s==1))libIn=rk});
  let srvIt=null;
  D.items.forEach(it=>{if(!it.side||!it.rk||(it.side=='u'?!U[it.rk]&&it.rk!='L':!O[it.rk]))return;let pos=null,hid=false;
@@ -3263,35 +3374,38 @@ function gApply(D){const g=D.g,us=g.srv=='u',S0=D.steps[0];S0.p=S0.p||{};
   else{const p=O[it.rk][1];pos=[9-p[0],Math.max(-.3,9-p[1])];if(!us&&O[it.rk][0]==1)srvIt=it}
   it.hid=hid;if(pos){it.x=+pos[0].toFixed(2);it.y=+pos[1].toFixed(2)}delete S0.p[it.id];if(it.act=='srv')it.act='none'});
  if(srvIt){srvIt.act='srv';srvIt.sub='';S0.b=srvIt.side=='u'?[+(srvIt.x-.55).toFixed(2),+(srvIt.y-.5).toFixed(2)]:[+(srvIt.x+.55).toFixed(2),+(srvIt.y+.5).toFixed(2)]}else S0.b=us?[7.9,17.8]:[1.1,.2]}
-function gBlank(){return{rot:1,orot:1,srv:'o',lib:true,opp:true}}
+function gBlank(){return{rot:1,orot:1,srv:'o',lib:true,opp:true,sys:'5-1'}}
+function gSys(v){const D=drOf(DE.id);if(!D||!D.g)return;drStop();D.g.sys=v;const want=v=='5-1'?'Opp':'S2',it=D.items.find(i=>i.side=='u'&&(i.rk=='Opp'||i.rk=='S2'));if(it&&it.rk!=want){it.rk=want;it.lab=GRK[want];it.full=ROLE[GRK[want]];delete it.rt}gApply(D);DE.k=0;drTouch(D);render()}
 function gNew(){const id=uid(),D={id,name:t2('Игра 6×6'),task:'',focus:['game'],lvl:2,min:0,date:Date.now(),upd:Date.now(),items:gMk(),steps:[{p:{},b:null,a:{}}],ar:[],g:gBlank(),disp:'nn'};gApply(D);DRL.unshift(D);saveDR();drOpen(id)}
 function gLoad(id){const D=drOf(id);if(!D)return;drStop();D.items=gMk();D.steps=[{p:{},b:null,a:{}}];D.ar=[];D.g=gBlank();D.disp=D.disp||'nn';gApply(D);if(DE)DE.k=0;drTouch(D);clMd();render()}
 function gSet(k,v){const D=drOf(DE.id);if(!D||!D.g)return;drStop();D.g[k]=v;gApply(D);DE.k=0;drTouch(D);render()}
-function gReset(){const D=drOf(DE.id);if(!D||!D.g)return;drStop();const R=roles(),has=(sd,rk)=>D.items.some(i=>i.side==sd&&i.rk==rk),used=id=>D.items.some(i=>i.side=='u'&&i.pid==id);let n=0;
- [...C,'L'].forEach(rk=>{if(!has('u',rk)){const pid=R[rk]&&R[rk]!='-'&&!used(R[rk])?R[rk]:'';D.items.push({id:uid(),t:'p',x:4.5,y:13,act:'none',sub:'',side:'u',rk,lab:GRK[rk],full:ROLE[GRK[rk]],tm:rk=='L'?'c':'a',pid});n++}});
+function gReset(){const D=drOf(DE.id);if(!D||!D.g)return;drStop();const has=(sd,rk)=>D.items.some(i=>i.side==sd&&i.rk==rk),used=id=>D.items.some(i=>i.side=='u'&&i.pid==id);let n=0;
+ [...gOrd(D),'L'].forEach(rk=>{if(!has('u',rk)){const pid='';D.items.push({id:uid(),t:'p',x:4.5,y:13,act:'none',sub:'',side:'u',rk,lab:GRK[rk],full:ROLE[GRK[rk]],tm:rk=='L'?'c':'a',pid});n++}});
  C.forEach(rk=>{if(!has('o',rk)){D.items.push({id:uid(),t:'p',x:4.5,y:5,act:'none',sub:'',side:'o',rk,lab:GRK[rk],full:ROLE[GRK[rk]],tm:'d'});n++}});
  D.g.opp=true;gApply(D);DE.k=0;drTouch(D);render();toast(n?t2('Расстановка восстановлена')+' · +'+n:t2('Расстановка по ротации'))}
-const gZone=(rk,rot)=>{for(let s=1;s<=6;s++)if(C[((SL.indexOf(s)-(rot-1))%6+6)%6]==rk)return s;return 0};
+const gZone=(rk,rot,o)=>{for(let s=1;s<=6;s++)if((o||C)[((SL.indexOf(s)-(rot-1))%6+6)%6]==rk)return s;return 0};
 // фишка на доске 6×6: амплуа по текущей ротации, игрок из команды, действие, цвет
 function gItem(D,it){const k=DE.k,iid=it.id,us=it.side!='o',rot=(us?D.g.rot:D.g.orot)||1,ac=drAct(D,it,k),own=k==0||!!(D.steps[k].a&&D.steps[k].a[iid]),pl=[...M.pl].sort((a,b)=>a.num-b.num);
  sheet(`<h2>${us?'Наш игрок':'Соперник'}${it.rk?' · '+GRK[it.rk]:''}</h2>
- <div class=lbl style="margin-top:0">Амплуа · ротация ${rot}</div><div class=gbrk>${(us?[...C,'L']:C).map(rk=>{const z=gZone(rk,rot);return `<button class="${it.rk==rk?'on':''}" style="--c:${RCOL[GRK[rk]]}" onclick="gRk('${iid}','${rk}')"><b>${GRK[rk]}</b><small>${rk=='L'?'либеро':t2('зона')+' '+z}</small></button>`}).join('')}</div>
+ <div class=lbl style="margin-top:0">Амплуа · ротация ${rot}</div><div class=gbrk>${(us?[...gOrd(D),'L']:C).map(rk=>{const z=gZone(rk,rot,us?gOrd(D):C);return `<button class="${it.rk==rk?'on':''}" style="--c:${RCOL[GRK[rk]]}" onclick="gRk('${iid}','${rk}')"><b>${GRK[rk]}</b><small>${rk=='L'?'либеро':t2('зона')+' '+z}</small></button>`}).join('')}</div>
+ ${us?`<div class=lbl>Тип игрока на этой позиции</div><div class=drac>${['S','OH','OPP','MB','L','UNI'].map(t=>`<button class="${gLab(it)==t?'on':''}" style="--c:${RCOL[t]}" onclick="gRt('${iid}','${t}')">${RCD[t]||t} · ${ROLE[t]}</button>`).join('')}</div>`:''}
  ${us?`<div class=lbl>Игрок</div><div class=gpl>${pl.map(p=>`<button class="${it.pid==p.id?'on':D.items.some(x=>x!==it&&x.side=='u'&&x.pid==p.id)?'us':''}" style="--rc:${RCOL[p.r1]||'#64748b'}" onclick="gPl('${iid}','${p.id}')">${avn(p)}<b>${esc(String(p.name||'').split(/\s+/)[0])}</b><small>${RCD[p.r1]||'—'}</small></button>`).join('')}</div>`:''}
  <div class=lbl>${k?`Действие в шаге ${k+1}${own?'':' · как в прошлом шаге'}`:'Действие (шаг 1)'}</div><div class=drac>${Object.keys(DACT).filter(a=>a!='wait').map(a=>`<button class="${ac.act==a?'on':''}" style="--c:${DACT[a][1]}" onclick="drAc('${iid}','act','${a}')">${DACT[a][2]?IC(ICP[DACT[a][2]],15):''}${DACT[a][0]}</button>`).join('')}</div>
  ${DSUB[ac.act]?`<div class=lbl>Как именно</div><div class=drac>${[['',null],...DSUB[ac.act]].map(([sb,g])=>`<button class="${(ac.sub||'')==sb?'on':''}" style="--c:${DACT[ac.act][1]}" onclick="drAc('${iid}','sub','${sb}')">${g?`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${GL[g]}</svg>`:''}${sb||'Любой'}</button>`).join('')}</div>`:''}
  ${k&&own?`<button class=wide style="margin-top:8px" onclick="drAcReset('${iid}')">Как в прошлом шаге</button>`:''}
  <div class=lbl>Цвет</div><div class=drsw>${Object.keys(DTM).map(c=>`<button class="${(it.tm||'a')==c?'on':''}" style="background:${tmCol(c)}" aria-label="${DTM[c][0]}" onclick="drIt('${iid}','tm','${c}',1)"></button>`).join('')}</div>
  <div class="g g2" style="margin-top:14px"><button style="color:var(--ng)" onclick="drRm('${iid}')">Убрать с доски</button><button class=pri onclick="clMd()">Готово</button></div>`)}
+function gRt(iid,t){const D=drOf(DE.id),it=D.items.find(x=>x.id==iid);if(!it)return;if(t==GRK[it.rk])delete it.rt;else it.rt=t;it.lab=t;it.full=ROLE[t];if(t=='L')it.tm='c';drTouch(D);drRe(iid)}
 function gRk(iid,rk){const D=drOf(DE.id),it=D.items.find(x=>x.id==iid);if(!it)return;const sd=it.side||'u',o=D.items.find(x=>x!==it&&(x.side||'u')==sd&&x.rk==rk);
  if(o){if(it.rk){o.rk=it.rk;o.lab=GRK[it.rk];o.full=ROLE[GRK[it.rk]]}else{delete o.rk;o.lab='';o.full=''}}
- it.side=sd;it.rk=rk;it.lab=GRK[rk];it.full=ROLE[GRK[rk]];it.hid=false;drTouch(D);drRe(iid)}
+ it.side=sd;it.rk=rk;delete it.rt;it.lab=GRK[rk];it.full=ROLE[GRK[rk]];it.hid=false;drTouch(D);drRe(iid)}
 function gPl(iid,pid){const D=drOf(DE.id),it=D.items.find(x=>x.id==iid);if(!it)return;if(it.pid==pid)it.pid='';else{const o=D.items.find(x=>x!==it&&x.side=='u'&&x.pid==pid);if(o)o.pid=it.pid||'';it.pid=pid}drTouch(D);drRe(iid)}
 function gTurn(o){const D=drOf(DE.id);if(!D||!D.g)return;const key=o?'orot':'rot';gSet(key,(D.g[key]||1)%6+1)}
 function drDisp(v){const D=drOf(DE.id);D.disp=D.disp==v&&!D.g?'':v;drTouch(D);render()}
 function dispSeg(D){return `<div class="seg gbds">${DISPN.map(([v,n])=>`<button class="${D.disp==v?'on':''}" onclick="drDisp('${v}')">${n}</button>`).join('')}</div>`}
 function gPanel(D){const g=D.g,rs=(key,o)=>`<div class="seg gbn">${[1,2,3,4,5,6].map(r=>`<button class="${(g[key]||1)==r?'on':''}" onclick="gSet('${key}',${r})">${r}</button>`).join('')}</div><button class=gbt aria-label="Переход" onclick="gTurn(${o?1:0})">${IC(ICP.undo,15)}<span>Переход</span></button>`;
  return `<div class=gbd><div class=gbr><span>Мы</span>${rs('rot')}</div><div class=gbr><span>Соперник</span>${rs('orot',1)}</div>
- <div class=gbc><div class="seg gbs"><button class="${g.srv=='u'?'on':''}" onclick="gSet('srv','u')">Подаём</button><button class="${g.srv!='u'?'on':''}" onclick="gSet('srv','o')">Принимаем</button></div><button class="gbk ${g.lib?'on':''}" onclick="gSet('lib',${!g.lib})">Либеро</button><button class=gbk onclick="gReset()">${IC(ICP.undo,14)} Вернуть расстановку</button></div>
+ <div class=gbc><div class="seg gbs"><button class="${g.srv=='u'?'on':''}" onclick="gSet('srv','u')">Подаём</button><button class="${g.srv!='u'?'on':''}" onclick="gSet('srv','o')">Принимаем</button></div><div class="seg gbs">${['5-1','4-2','6-2'].map(v=>`<button class="${(g.sys||'5-1')==v?'on':''}" onclick="gSys('${v}')">${v}</button>`).join('')}</div><button class="gbk ${g.lib?'on':''}" onclick="gSet('lib',${!g.lib})">${g.lib?'С либеро':'Без либеро'}</button><button class=gbk onclick="gReset()">${IC(ICP.undo,14)} Вернуть расстановку</button></div>
  ${dispSeg(D)}</div>`}
 function gRoster(){const D=drOf(DE.id);if(!D)return;const its=D.items.filter(i=>i.side=='u');
  sheet(`<h2>Состав на доске</h2><div class=gros>${its.map(it=>{const p=it.pid&&pOf(it.pid);return `<button onclick="gPick('${it.id}')"><i style="background:${tmCol(it.tm)};color:${fg(tmCol(it.tm))}">${GRK[it.rk]}</i><span><b>${ROLE[GRK[it.rk]]}</b><small>${p?esc('№'+p.num+' · '+p.name):t2('не выбран')}</small></span><em>›</em></button>`}).join('')}</div><div class="g g2" style="margin-top:10px"><button onclick="gFromSch()">Как в «Расстановках»</button><button class=pri onclick="clMd()">Готово</button></div>`)}
@@ -3465,25 +3579,29 @@ function mtAttPos(r,s){const R=GRK[r]||r,fr=[2,3,4].includes(s);if(R=='S')return
  if(fr)return R=='OH'?[.7,3.4]:R=='MB'?[4,2.7]:R=='OPP'?[8.3,3.4]:[4.5,3.4];
  return R=='OPP'?[7.6,6.2]:R=='OH'?[4.5,6.6]:R=='L'?[3.4,4.2]:[5.6,4.6]}
 // наши: роль → [слот, позиция на доске] для фазы
-function mtOurs(rot,ph,side){return withPh(rot,ph=='att'?'def':ph,()=>{const o={},E=ph=='srv'||ph=='rec'?etalon(rot,ph):null,Z=side=='2'?DL:side=='4'?DR:DP;
- for(let s=1;s<=6;s++){const r=MT&&MT.lu?MT.lu[s]:tok(s).r;const p=E?E[s]:ph=='def'?Z[s]:mtAttPos(r,s);o[r]=[s,mtU(p)]}return o})}
+function mtOurs(rot,ph,side){return withPh(rot,ph=='att'?'def':ph,()=>{const o={},q=ph=='def'?'def'+(side||'3'):ph;MT.refs={};
+ for(let s=1;s<=6;s++){const r=MT&&MT.lu?MT.lu[s]:tok(s).r,R=tRef('mini',rot,q,r,s);MT.refs[r]=R;o[r]=[s,mtU(tCen(R))]}return o})}
 function mtOpps(rot,ph){const o={};for(let s=1;s<=6;s++){const r=mtRole(rot,s),p=ph=='att'?mtAttPos(r,s):ph=='def'?DP[s]:bpos(rot,ph,s);o['o'+r]=[s,mtO(p)]}return o}
 const sndIc=()=>IC(DSND?ICX.snd:ICX.mute,20);
 const MTSIDE={'4':[8.1,8.1],'3':[4.5,8.2],'2':[.9,8.1]};
-function testsV(){const rt=(t,mini)=>`<button class=row onclick="${mini?'mtReport':'tsReport'}('${t.id}')"><span class=avn style="--rc:${RCOL[t.role]||'#64748b'};font-size:14px">${RCD[t.role]||''}</span><span class=rinfo><b>${esc(mini?t.pname:(pOf(t.pid)||{}).name||'')}</b><small>${new Date(t.date).toLocaleDateString(LOC())} · ${ROLE[t.role]||''}</small></span><span class="pill ${(mini?t.pct>=T_PASS:tPass(t))?'on':''}" style="${(mini?t.pct>=T_PASS:tPass(t))?'':'background:var(--ngb);color:var(--ng)'}">${t.pct}%</span></button>`;
- return `<section class="c tcard"><div class=tch><span class=tci>${IC(ICP.test,24)}</span><div><b>Тест расстановок</b><small>12 шагов по ротациям: приём и защита. Переставьте фишку своего амплуа туда, где вы должны стоять, — за отведённое время.</small></div></div><button class="pri wide" onclick="tsSetup()">Пройти тест расстановок</button>${TESTS.length?`<div class=lbl>Последние</div>${TESTS.slice(0,3).map(t=>rt(t)).join('')}`:''}</section>
- <section class="c tcard"><div class=tch><span class=tci>${IC(ICX.vball,24)}</span><div><b>Тест мини-игра</b><small>Мини-матч, вид сверху: приём, наша подача, защита и нападение. Мяч летит к вам — от точности вашей позиции зависит исход розыгрыша.</small></div></div><button class="pri wide" onclick="mtSetup()">Начать мини-игру</button>${MTESTS.length?`<div class=lbl>Последние</div>${MTESTS.slice(0,3).map(t=>rt(t,1)).join('')}`:''}</section>`}
+const ICG='<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>';
+// карточка теста: одна структура для обоих режимов и обеих сборок
+function tCard(mode,go,extra){const lay=mode=='lay';return `<section class="c tcard"><div class=tch><span class=tci>${IC(lay?ICP.test:ICX.vball,24)}</span><div><b>${lay?'Экспресс-тест':'Тест-игра'}</b><small>${lay?'12 шагов по ротациям: приём и защита. Переставьте фишку своего амплуа в её точку или зону — за отведённое время.':'Мини-матч по правилам: полный круг из 6 переходов со случайного старта. Мяч летит к вам — от точности вашей позиции зависит исход розыгрыша.'}</small></div></div>${extra||''}<div class=tact><button onclick="tedOpen('${mode}')">${IC(ICG,16)} Настроить</button><button class=pri onclick="${go}">${IC(ICP.play||ICP.test,16)} Начать</button></div></section>`}
+function testsV(){const rt=(t,mini)=>`<button class=row onclick="${mini?'mtReport':'tsReport'}('${t.id}')"><span class=avn style="--rc:${RCOL[t.role]||'#64748b'};font-size:14px">${RCD[t.role]||''}</span><span class=rinfo><b>${esc(t.pname||(pOf(t.pid)||{}).name||'')}</b><small>${t2(mini?'Тест-игра':'Экспресс-тест')} · ${new Date(t.date).toLocaleDateString(LOC())}</small></span><span class="pill ${(mini?t.pct>=T_PASS:tPass(t))?'on':''}" style="${(mini?t.pct>=T_PASS:tPass(t))?'':'background:var(--ngb);color:var(--ng)'}">${t.pct}%</span></button>`;
+ const all=[...TESTS.map(t=>[t,0]),...MTESTS.map(t=>[t,1])].sort((a,b)=>b[0].date-a[0].date).slice(0,6);
+ return tCard('lay','tsSetup()')+tCard('mini','mtSetup()')+(all.length?`<section class=c><h2>${IC(ICP.test,18)}Последние результаты</h2>${all.map(([t,m])=>rt(t,m)).join('')}</section>`:'')+
+ `<section class="c tcard"><div class=tch><span class=tci>${IC(ICP.share,24)}</span><div><b>Страница теста для игроков</b><small>Эталоны обоих тестов задаются кнопкой «Настроить» и не зависят от «Схемы». Выгрузите их в файл tests.json и положите в папку /test на сайте.</small></div></div><div class=tact1><button onclick="tedExport()">${IC(ICP.share,16)} Экспорт для страницы теста</button></div></section>`}
 function mtSetup(){const pl=[...M.pl].sort((a,b)=>a.num-b.num);if(!pl.some(p=>p.id==tsel.p))tsel.p=pl[0]&&pl[0].id;const R=roles(),hasL=R.L&&R.L!='-';
  const my=MTESTS.filter(t=>t.pid==tsel.p).slice(0,4);
- sheet(`<h2>${IC(ICP.test,18)}Тест мини-игра</h2><div class="seg" style="margin:0 0 12px"><button onclick="tsSetup()">Тест расстановок</button><button class=on>Тест мини-игра</button></div>
+ sheet(`<h2>${IC(ICP.test,18)}Тест-игра</h2><div class="seg" style="margin:0 0 12px"><button onclick="tsSetup()">Экспресс-тест</button><button class=on>Тест-игра</button></div>
  <div class=lbl style="margin-top:0">Кто проходит</div><select onchange="tsel.p=this.value;mtSetup()">${pl.map(p=>`<option value="${p.id}" ${tsel.p==p.id?'selected':''}>${esc(p.num)} ${esc(p.name)} · ${RCD[p.r1]||''}</option>`).join('')}</select>
  <div class=lbl>Амплуа</div><div class=tsr>${Object.keys(RK).map(r=>`<button class="${tsel.role==r?'on':''}" style="--rc:${RCOL[r]}" onclick="tsel.role='${r}';mtSetup()"><b>${RCD[r]}</b><small>${ROLE[r]}</small></button>`).join('')}</div>
  <div class=lbl>Сложность — время на каждый момент</div><div class=tlv>${MTL.map(([k,n,t])=>`<button class="${mtsel.lvl==k?'on':''}" onclick="mtsel.lvl='${k}';mtSetup()"><b>${n}</b><small>${t} ${t2('сек')}</small></button>`).join('')}</div>
   <div class=lbl>Мини-матч по правилам: выиграли розыгрыш на своей подаче — подаём снова, выиграли на подаче соперника — переход и наша подача. Тест идёт, пока команда не пройдёт полный круг — 6 переходов. Старт — со случайной ротации, поэтому каждый раз вы начинаете в другой зоне (или на скамейке). Если вас нет на площадке (например, либеро, когда подаёт центральный), розыгрыш проходит быстро. Перед каждым ключевым моментом — на приёме, на нашей подаче, в защите и в нападении — переставьте свою фишку туда, где вы должны стоять, и нажмите «Готов». Эталон — ваши сохранённые расстановки на схеме, защита — динамическая по стороне атаки соперника. Мяч летит к вам — от точности вашей позиции зависит исход розыгрыша. Тест сдан при точности от 75%.${mtsel.lvl=='h'?' На сложном уровне партнёры встают на места только после вашего ответа.':''}</div>
  ${my.length?`<div class=lbl>Последние результаты</div>${my.map(t=>`<button class=row onclick="mtReport('${t.id}')"><span class=avn style="--rc:${RCOL[t.role]||'#64748b'};font-size:14px">${RCD[t.role]||''}</span><span class=rinfo><b>${(MTL.find(x=>x[0]==t.lvl)||[0,''])[1]} · ${t.rot?t2('Ротация')+' '+t.rot:t2('Все 6 по кругу')}</b><small>${new Date(t.date).toLocaleDateString(LOC())}</small></span><span class="pill ${t.pct>=T_PASS?'on':''}" style="${t.pct>=T_PASS?'':'background:var(--ngb);color:var(--ng)'}">${t.pct}%</span></button>`).join('')}`:''}
  <div class="g g2" style="margin-top:12px"><button onclick="clMd()">Отмена</button><button class=pri ${pl.length?'':'disabled'} onclick="mtStart()">Начать матч</button></div>`)}
-function mtStart(){const p=pOf(tsel.p);if(!p)return toast('Выберите игрока');const R=roles(),ks=RK[tsel.role],rk=ks.find(k=>R[k]==p.id)||ks[0];
- const sv0={nolib:SC.nolib,r:SC.r};if(rk=='L'){SC.nolib=false;if(R.L!=p.id){SC.r={...(SC.r||{})};Object.keys(SC.r).forEach(k=>{if(SC.r[k]==p.id)delete SC.r[k]});SC.r.L=p.id}}
+function mtStart(){const p=pOf(tsel.p);if(!p)return toast('Выберите игрока');const ks=RK[tsel.role],rk=ks[0];
+ const sv0=null;TLIB=rk=='L'?true:!!TC.lib;
  const rots=mtsel.rot?[mtsel.rot]:[1,2,3,4,5,6],lv=MTL.find(x=>x[0]==mtsel.lvl)||MTL[1];
  MT={id:uid(),gen:1,pid:p.id,pname:p.name,pnum:p.num,role:tsel.role,rk,lvl:lv[0],T:lv[2],rot:mtsel.rot,sv0,plan:[],ri:0,sc:{u:mtsel.rot?20:13,o:mtsel.rot?20:13},s0:null,cps:[],pos:{},on:{},ball:null,cp:null,msg:'',fx:null,t0:Date.now()};MT.s0={...MT.sc};
  clMd();tab='sch';pf=null;SMODE='test';sndUnlock(true);SFX.amb(true);render();setTimeout(()=>{const e=$('.mtc');if(e)e.scrollIntoView({block:'start'})},50);mtRun()}
@@ -3504,7 +3622,7 @@ let MTI=null;
 // --- розыгрыши
 const mtPt=w=>{MT.sc[w]++;MT.lastWin=w;MT.msg=w=='u'?'Очко нам!':'Очко соперника';MT.flash=w;mtHud();setTimeout(()=>{if(MT){MT.flash=null;mtHud()}},1400)};
 const mtRnd=a=>a[Math.floor(Math.random()*a.length)];
-function mtRestore(){if(MT&&MT.sv0){SC.nolib=MT.sv0.nolib;SC.r=MT.sv0.r;MT.sv0=null}}
+function mtRestore(){TLIB=null}
 function mtFinish(){clearInterval(MTI);MTI=null;if(!MT)return;mtRestore();const n=MT.cps.length,tot=MT.cps.reduce((a,c)=>a+c.sc,0),rec={sit:MT.plan.length,r0:MT.startRot,id:MT.id,pid:MT.pid,pname:MT.pname,pnum:MT.pnum,role:MT.role,rk:MT.rk,lvl:MT.lvl,rot:0,date:Date.now(),s0:MT.s0,sc:{...MT.sc},cps:MT.cps,pct:n?Math.round(tot/n*100):0};
  SFX.amb(false);SFX.whistle();setTimeout(()=>sndUnlock(false),1500);MT.gen++;MT=null;MTESTS=[rec,...MTESTS];saveMT();render();mtReport(rec.id)}
 function mtAbort(){if(!mtAbort.arm){mtAbort.arm=1;toast('Нажмите ещё раз, чтобы прервать — результат не сохранится');setTimeout(()=>mtAbort.arm=0,3000);return}mtAbort.arm=0;clearInterval(MTI);MTI=null;mtRestore();if(MT)MT.gen++;MT=null;SFX.amb(false);sndUnlock(false);render()}
@@ -3550,10 +3668,10 @@ function mtWhy(kind,r,s,side){const R=GRK[r]||r,fr=[2,3,4].includes(s),Z=s;
 // --- ключевой момент: игрок ставит свою фишку
 function mtCP(kind,rot,side){const me=MT.rk,prev=!!(MT.on&&MT.on[me]),tg=mtForm(rot,kind,kind=='srv'?'rec':kind=='rec'?'srv':kind=='def'?'att':'def',side);if(kind=='def'&&MT.att&&MT.on[MT.att])tg[MT.att]=MTSIDE[side];
  if(!MT.on[me]){MT.msg=`${t2(MTK[kind])} — ${t2('вы на скамейке (замена либеро)')}`;mtHud();return mtMove(tg,700).then(()=>null)}
- const ref=tg[me],s=MT.slot[me],reg=mtReg(kind,me,s,ref),hard=MT.lvl=='h';MT.pos[me]=prev&&MT.pos[me]?MT.pos[me]:[9.9,13.5];
+ const ref=tg[me],s=MT.slot[me],RR=(MT.refs||{})[me],reg=RR&&RR.t=='z'?{x0:RR.z[0],x1:RR.z[2],y0:RR.z[1]+9,y1:RR.z[3]+9}:null,rad=RR&&RR.t=='p'?RR.r||T_OK:T_OK,hard=MT.lvl=='h';MT.pos[me]=prev&&MT.pos[me]?MT.pos[me]:[9.9,13.5];
  const mv=hard?Object.fromEntries(Object.entries(tg).filter(([k])=>k[0]=='o'||!MT.pos[k])):tg;
- return mtMove(mv,650,true).then(()=>new Promise(res=>{MT.cp={kind,rot,side,ref,reg,s,tg,t0:Date.now(),res,last:99};MT.msg='';MT.fx=null;mtHud();mtDraw()}))}
-function mtConfirm(late){if(!MT)return;if(MT.wait){const w=MT.wait;MT.wait=null;w();return}if(!MT.cp)return;const c=MT.cp,a=MT.pos[MT.rk],d=c.reg?mtDR(a,c.reg):Math.hypot(a[0]-c.ref[0],a[1]-c.ref[1]),sc=late?0:mtSc(d,c.reg);MT.cp=null;
+ return mtMove(mv,650,true).then(()=>new Promise(res=>{MT.cp={kind,rot,side,ref,reg,rad,s,tg,t0:Date.now(),res,last:99};MT.msg='';MT.fx=null;mtHud();mtDraw()}))}
+function mtConfirm(late){if(!MT)return;if(MT.wait){const w=MT.wait;MT.wait=null;w();return}if(!MT.cp)return;const c=MT.cp,a=MT.pos[MT.rk],d=c.reg?mtDR(a,c.reg):Math.hypot(a[0]-c.ref[0],a[1]-c.ref[1]),sc=late?0:c.reg?mtSc(d,c.reg):(d<=(c.rad||T_OK)?1:tScore(d-(c.rad||T_OK)+T_OK));MT.cp=null;
  const why=sc<.6?mtWhy(c.kind,MT.rk,c.s,c.side):'';
  MT.cps.push({rot:c.rot,kind:c.kind,side:c.side||'',s:c.s,ref:c.ref,reg:c.reg||null,ans:[+a[0].toFixed(2),+a[1].toFixed(2)],d:+d.toFixed(2),sc,late:!!late});
  MT.fx={ref:c.ref,reg:c.reg,ans:a.slice(),d,sc,late:!!late,why};sc>=.6?SFX.good():SFX.bad();mtHud();mtDraw();
@@ -3704,15 +3822,14 @@ function mtTips(r){const T=[],cp=r.cps,bad=cp.filter(c=>c.sc<.6),by=k=>{const a=
  if(!T.length)T.push(r.pct>=T_PASS?'Хороший результат. Точность можно поднять, если держать позицию относительно соседей по линиям в каждой фазе.':'Пройдите тест ещё раз на лёгком уровне и сверяйтесь с подсказками после каждого момента.');return T.slice(0,4)}
 function mtReport(id){const r=MTESTS.find(x=>x.id==id);if(!r)return;const p=pOf(r.pid)||{id:r.pid,name:r.pname,num:r.pnum,r1:r.role},ok=r.pct>=T_PASS,lv=MTL.find(x=>x[0]==r.lvl)||MTL[1];
  const by=k=>{const a=r.cps.filter(c=>c.kind==k);return a.length?Math.round(a.reduce((q,c)=>q+c.sc,0)/a.length*100):null},W=r.cps.filter(c=>c.sc<.6).sort((a,b)=>a.sc-b.sc).slice(0,3);
- sheet(`<h2>${IC(ICP.test,18)}Отчёт · тест мини-игра</h2><div class=prw style="--rc:${RCOL[r.role]||'#64748b'};cursor:default;border:0;padding-top:0">${avn(p)}<span class=rinfo><b>${esc(r.pname)}<span class=chp>${RCD[r.role]||''}</span></b><small>${new Date(r.date).toLocaleString(LOC(),{dateStyle:'medium',timeStyle:'short'})} · ${lv[1]} · ${r.rot?t2('Ротация')+' '+r.rot:t2('Все 6 по кругу')}</small></span><span class="pill ${ok?'on':''}" style="${ok?'':'background:var(--ngb);color:var(--ng)'}">${ok?'Сдан':'Не сдан'}<small style="color:inherit">${r.pct}%</small></span></div>
+ sheet(`<h2>${IC(ICP.test,18)}Отчёт · тест-игра</h2><div class=shact><button class=pri onclick="mtShare('${id}')">${IC(ICP.share,16)} Поделиться</button><button style="color:var(--ng)" onclick="mtDel('${id}')">${MTDA?'Ещё раз — удалить':'Удалить'}</button></div><div class=prw style="--rc:${RCOL[r.role]||'#64748b'};cursor:default;border:0;padding-top:0">${avn(p)}<span class=rinfo><b>${esc(r.pname)}<span class=chp>${RCD[r.role]||''}</span></b><small>${new Date(r.date).toLocaleString(LOC(),{dateStyle:'medium',timeStyle:'short'})} · ${lv[1]} · ${r.rot?t2('Ротация')+' '+r.rot:t2('Все 6 по кругу')}</small></span><span class="pill ${ok?'on':''}" style="${ok?'':'background:var(--ngb);color:var(--ng)'}">${ok?'Сдан':'Не сдан'}<small style="color:inherit">${r.pct}%</small></span></div>
  <div class=mtsum><div><b>${(r.sit||r.cps.length)}</b><small>ситуаций</small></div><div><b>${r.pct}%</b><small>точность</small></div><div><b>${r.cps.length}</b><small>моментов</small></div></div>
  <div class=mtlv>${['rec','srv','def','att'].map(k=>{const v=by(k);return `<div><span>${MTK[k]}</span><i><b style="width:${v||0}%;background:${v==null?'var(--ln)':v>=75?'var(--ok)':v>=50?'var(--zz)':'var(--ng)'}"></b></i><em>${v==null?'—':v+'%'}</em></div>`}).join('')}</div>
  <div class=mttips><b>${IC(ICP.star,16)} Работа над ошибками</b>${mtTips(r).map(x=>`<p>${esc(x)}</p>`).join('')}${W.length?`<div class=mtwl>${W.map(c=>`<div><span>Р${c.rot} · ${t2(MTK[c.kind])}${c.side?' · з.'+c.side:''}</span>${esc(mtWhy(c.kind,c.rk||r.rk||'',c.s||0,c.side))}</div>`).join('')}</div>`:''}</div>
  <div class=tgrid>${r.cps.map(mtMini).join('')}</div>
- <div class=lbl>Где важны границы зоны (наша подача, блок, выход в атаку) — зелёный прямоугольник: внутри = 1 балл. Где важна точка (приём, защита задней линии) — пунктир эталона и допуск 0,6 м. До 1,8 м балл снижается, дальше — 0. Не успели — 0. Тест сдан при средней точности от 75%.</div>
- <button class="pri wide" style="margin-bottom:8px" onclick="mtShare('${id}')">${IC(ICP.share,17)} Поделиться результатом</button><div class="g g2"><button style="color:var(--ng)" onclick="mtDel('${id}')">${MTDA?'Ещё раз — удалить':'Удалить результат'}</button><button onclick="MTDA=0;clMd()">Закрыть</button></div>`)}
+ <div class=lbl>Где важны границы зоны (наша подача, блок, выход в атаку) — зелёный прямоугольник: внутри = 1 балл. Где важна точка (приём, защита задней линии) — пунктир эталона и допуск 0,6 м. До 1,8 м балл снижается, дальше — 0. Не успели — 0. Тест сдан при средней точности от 75%.</div>`)}
 async function mtShare(id){const r=MTESTS.find(x=>x.id==id);if(!r)return;clMd();const n=r.cps.length,cols=4,rows=Math.ceil(n/cols),K=shK(1900+rows*330),{t,F,tx,x,box,P0,IW,INK,MU}=K,ok=r.pct>=T_PASS,lv=MTL.find(q=>q[0]==r.lvl)||MTL[1],p=pOf(r.pid)||{num:r.pnum};
- K.cap=t('Тест мини-игра')+' · '+(RCD[r.role]||'');K.head(r.pname,[`${t(ok?'Сдан':'Не сдан')} · ${r.pct}%`,ok?'#248a3d':'#e5342b'],new Date(r.date).toLocaleDateString(LOC()));
+ K.cap=t('Тест-игра')+' · '+(RCD[r.role]||'');K.head(r.pname,[`${t(ok?'Сдан':'Не сдан')} · ${r.pct}%`,ok?'#248a3d':'#e5342b'],new Date(r.date).toLocaleDateString(LOC()));
  K.tiles([['Точность',r.pct+'%',t('средняя по моментам'),'#2E4099'],['Ситуации',String(r.sit||'—'),t('розыгрышей'),'#34c759'],['Моменты',String(n),t(lv[1])+' · '+lv[2]+' '+t('сек'),'#ff9f0a'],['Ротации',r.rot?String(r.rot):'1–6',t(r.rot?'одна ротация':'по кругу'),'#af52de']],4);
  const by=k=>{const a=r.cps.filter(c=>c.kind==k);return a.length?Math.round(a.reduce((q,c)=>q+c.sc,0)/a.length*100):null};
  K.card(110+4*56,(X,Y)=>{K.h2('По фазам',X,Y);['rec','srv','def','att'].forEach((k,i)=>{const v=by(k),yy=Y+120+i*56;tx(t(MTK[k]),X,yy+10,F(600,26),INK,'left',230);K.bar(X+250,yy-2,IW-430,v||0,v==null?'#d8d8de':v>=75?'#34c759':v>=50?'#ff9f0a':'#ff3b30');tx(v==null?'—':v+'%',P0+IW-36,yy+10,F(800,26),INK,'right')})});
@@ -3724,20 +3841,39 @@ async function mtShare(id){const r=MTESTS.find(x=>x.id==id);if(!r)return;clMd();
  K.Y+=rows*(ch+g);K.foot();showShare(K.done(1350),`match-test-${p.num||''}-${ymd(new Date(r.date))}.png`,'Поделиться результатом')}
 
 function mtDel(id){if(!MTDA){MTDA=1;mtReport(id);setTimeout(()=>MTDA=0,3000);return}MTDA=0;MTESTS=MTESTS.filter(t=>t.id!=id);saveMT();clMd();render()}
-function mtCard(id){const L=MTESTS.filter(t=>t.pid==id);if(!L.length)return'';return `<section class=c><h2>${IC(ICP.test,18)}Тесты мини-игра · ${L.length}</h2>${L.map(t=>`<button class=row onclick="mtReport('${t.id}')"><span class=avn style="--rc:${RCOL[t.role]||'#64748b'};font-size:14px">${RCD[t.role]||''}</span><span class=rinfo><b>${ROLE[t.role]||''} · ${(MTL.find(x=>x[0]==t.lvl)||[0,''])[1]}</b><small>${new Date(t.date).toLocaleDateString(LOC())} · ${t.rot?t2('Ротация')+' '+t.rot:t2('Все 6 по кругу')}</small></span><span class="pill ${t.pct>=T_PASS?'on':''}" style="${t.pct>=T_PASS?'':'background:var(--ngb);color:var(--ng)'}">${t.pct}%</span></button>`).join('')}</section>`}
+function mtCard(id){const L=MTESTS.filter(t=>t.pid==id);if(!L.length)return'';return `<section class=c><h2>${IC(ICP.test,18)}Тесты-игры · ${L.length}</h2>${L.map(t=>`<button class=row onclick="mtReport('${t.id}')"><span class=avn style="--rc:${RCOL[t.role]||'#64748b'};font-size:14px">${RCD[t.role]||''}</span><span class=rinfo><b>${ROLE[t.role]||''} · ${(MTL.find(x=>x[0]==t.lvl)||[0,''])[1]}</b><small>${new Date(t.date).toLocaleDateString(LOC())} · ${t.rot?t2('Ротация')+' '+t.rot:t2('Все 6 по кругу')}</small></span><span class="pill ${t.pct>=T_PASS?'on':''}" style="${t.pct>=T_PASS?'':'background:var(--ngb);color:var(--ng)'}">${t.pct}%</span></button>`).join('')}</section>`}
 
+/* ===== Отдельная страница теста (сборка BUILD='test'): только тесты, без доступа к платформе ===== */
+let TEST_CFG=null;
+const TPL=[['tS','Связующий','1','S'],['tO1','Доигровщик','2','OH'],['tO2','Доигровщик','3','OH'],['tOp','Диагональный','4','OPP'],['tM1','Центральный','5','MB'],['tM2','Центральный','6','MB'],['tL','Либеро','7','L']];
+let TH={name:'',role:'OH'};
+function testApply(){SC={r:{S:'tS',O1:'tO1',O2:'tO2',Opp:'tOp',M1:'tM1',M2:'tM2',L:'tL'},mig:1};if(TEST_CFG&&(!TC.upd||(TEST_CFG.upd||0)>TC.upd))tcLoad(TEST_CFG)}
+function testInit(){try{localStorage.setItem('roster',JSON.stringify(TPL.map(([id,name,num,r1])=>({id,name,num,r1,r2:''}))));localStorage.setItem('seeded','1');TH.name=localStorage.getItem('tname')||'';TH.role=localStorage.getItem('trole')||'OH'}catch(e){}
+ testApply();SMODE='test';tab='sch';document.documentElement.classList.add('tb')}
+function testFetch(){fetch('tests.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&(d.lay||d.mini)&&(!TC.upd||(d.upd||0)>TC.upd)){tcLoad(d);if(!tst&&!MT&&!TED&&!$('#md .sheet:not(.out)'))render()}}).catch(()=>{})}
+function thSet(k,v){TH[k]=v;try{localStorage.setItem(k=='name'?'tname':'trole',v)}catch(e){}if(k=='role')render()}
+function thPrep(){const n=(TH.name||'').trim();if(!n){toast('Введите имя');const e=$('#thn');if(e)e.focus();return null}
+ M.pl=TPL.map(([id,name,num,r1])=>({id,name,num,r1,r2:''}));const id=SC.r[RK[TH.role][0]],p=M.pl.find(q=>q.id==id);if(p)p.name=n;tsel.p=id;tsel.role=TH.role;return p}
+function testHome(){const rt=(t,mini)=>`<button class=row onclick="${mini?'mtReport':'tsReport'}('${t.id}')"><span class=avn style="--rc:${RCOL[t.role]||'#64748b'};font-size:14px">${RCD[t.role]||''}</span><span class=rinfo><b>${t2(mini?'Тест-игра':'Экспресс-тест')}</b><small>${new Date(t.date).toLocaleDateString(LOC())} · ${esc(t.pname||'')}</small></span><span class="pill ${(mini?t.pct>=T_PASS:tPass(t))?'on':''}" style="${(mini?t.pct>=T_PASS:tPass(t))?'':'background:var(--ngb);color:var(--ng)'}">${t.pct}%</span></button>`;
+ const all=[...TESTS.map(t=>[t,0]),...MTESTS.map(t=>[t,1])].sort((a,b)=>b[0].date-a[0].date).slice(0,6);
+ return `<section class="c tcard"><div class=tch><span class=tci>${IC(ICP.team||ICP.test,24)}</span><div><b>Кто проходит</b><small>Впишите имя и выберите своё амплуа. Результат можно отправить тренеру кнопкой «Поделиться» в отчёте.</small></div></div>
+ <input id=thn placeholder="Имя и фамилия" value="${esc(TH.name)}" oninput="thSet('name',this.value)" autocomplete="name">
+ <div class=lbl>Амплуа</div><div class=tsr>${Object.keys(RK).map(r=>`<button class="${TH.role==r?'on':''}" style="--rc:${RCOL[r]}" onclick="thSet('role','${r}')"><b>${RCD[r]}</b><small>${ROLE[r]}</small></button>`).join('')}</div></section>
+ ${tCard('lay','if(thPrep())tsStart()',`<div class=tlv>${TLV.map(([t,n])=>`<button class="${tsel.lvl==t?'on':''}" onclick="tsel.lvl=${t};render()"><b>${n}</b><small>${t/60} ${t2('мин')}</small></button>`).join('')}</div>`)}
+ ${tCard('mini','if(thPrep())mtStart()',`<div class=tlv>${MTL.map(([k,n,t])=>`<button class="${mtsel.lvl==k?'on':''}" onclick="mtsel.lvl='${k}';render()"><b>${n}</b><small>${t} ${t2('сек')}</small></button>`).join('')}</div>`)}
+ ${all.length?`<section class=c><h2>${IC(ICP.test,18)}Мои результаты</h2>${all.map(([t,m])=>rt(t,m)).join('')}</section>`:''}`}
 function render(){if(BATCH)return;const nav=$('#nav');if(!KEEPMD)clMd();
  if(nav.children.length==TABS.length&&nav.dataset.l==LNG)TABS.forEach(([k],i)=>nav.children[i].classList.toggle('on',tab==k&&!(pf||ed||addF)));else{nav.dataset.l=LNG;nav.innerHTML=TABS.map(([k,n])=>`<button class="${tab==k&&!(pf||ed||addF)?'on':''}" aria-label="${n}" onclick="go('${k}')">${IC(ICP[k],22)}<span>${n}</span></button>`).join('')}
  if(tab=='all'||tab=='set')tab='live';const nd=!(pf||ed||addF)&&tab=='sum'&&!allMs().length;
  if(nd){app.innerHTML=hd('Статистика','')+empty('Пока нет данных. Создайте матч в разделе «Матчи» — и здесь появится статистика.');if(DET)renderDet();return}
  const ov=!!(pf||ed||addF),rec=tab=='live'&&REC&&M&&!M.v,name=pf&&!ed?'Профиль игрока':ed?'Игрок':rec?'Матч':(TABS.find(t=>t[0]==tab)||[])[1]||'',sub=tab=='sum'?perShort():rec?esc(M.team)+' — '+esc(M.opp):'';
- const V={sch:()=>tst?tsView():MT?mtView():`<div class="seg smseg">${[['lay','Расстановки'],['drill','Тренировки'],['test','Тесты']].map(([k,n])=>`<button class="${SMODE==k?'on':''}" onclick="setSM('${k}')">${n}</button>`).join('')}</div>`+(SMODE=='drill'?drillsV():SMODE=='test'?testsV():sch()+schIO()),team,live:()=>rec?`<button class=bkc onclick="goBack()">← Матчи</button>`+live()+delBtn():matchesV(),sum,cfg:()=>langCard()+bkCard()+themeCard()+demoCard()};
- PLC=null;app.innerHTML=(pf&&!ed?'':hd(tab=='sch'&&(tst||MT)?(MT?'Тест мини-игра':'Тест расстановок'):name,sub,false?`<button class=rb44 aria-label="Тест расстановок" onclick="tsSetup()">${IC(ICP.test,21)}</button>`:!ov&&tab=='live'&&!rec?`<button class=rb44 aria-label="Новый матч" onclick="newM()">${IC(ICP.plus,21)}</button><button class=rb44 aria-label="Поделиться матчами" onclick="mShareMenu()">${IC(ICP.share,20)}</button><button class=rb44 aria-label="Обмен матчем" onclick="ioSheet()">${IC(ICP.cloud,21)}</button>`:!ov&&tab=='team'?`<button class=rb44 aria-label="Добавить игрока" onclick="addF=true;render()">${IC(ICP.plus,21)}</button>`:!ov&&tab=='sum'&&sumData()?`<button class=rb44 aria-label="Поделиться статистикой" onclick="shareMenu('stat')">${IC(ICP.share,20)}</button>`:''))+(!ov&&NAV.length?`<button class=bkc onclick="navBack()">← ${navLbl()}</button>`:'')+(ov?team():V[tab]());if(!ov&&tab=='sch'){if(tst){bindTest();tsDraw()}else if(MT){mtBind();mtDraw();mtHud()}else if(SMODE!='drill'&&SMODE!='test'){bindSch();drawSch()}}if(DET)renderDet();if(!ov&&rec){if(LM=='dyn')dynBall();const q=$('.qch');if(q)q.scrollLeft=q.scrollWidth}drawXY()}
-async function start(){await idb();lsTest();list=(await all()).map(normM).filter(Boolean);
+ const V={sch:()=>tst?tsView():MT?mtView():TED?tedView():BUILD=='test'?testHome():`<div class="seg smseg">${[['lay','Расстановки'],['drill','Тренировки'],['test','Тесты']].map(([k,n])=>`<button class="${SMODE==k?'on':''}" onclick="setSM('${k}')">${n}</button>`).join('')}</div>`+(SMODE=='drill'?drillsV():SMODE=='test'?testsV():sch()+schIO()),team,live:()=>rec?`<button class=bkc onclick="goBack()">← Матчи</button>`+live()+delBtn():matchesV(),sum,cfg:()=>langCard()+bkCard()+themeCard()+demoCard()};
+ PLC=null;app.innerHTML=(pf&&!ed?'':hd(TED?'Настройка эталонов':BUILD=='test'&&!tst&&!MT?'Тест по расстановкам':tab=='sch'&&(tst||MT)?(MT?'Тест-игра':'Экспресс-тест'):name,sub,false?`<button class=rb44 aria-label="Экспресс-тест" onclick="tsSetup()">${IC(ICP.test,21)}</button>`:!ov&&tab=='live'&&!rec?`<button class=rb44 aria-label="Новый матч" onclick="newM()">${IC(ICP.plus,21)}</button><button class=rb44 aria-label="Поделиться матчами" onclick="mShareMenu()">${IC(ICP.share,20)}</button><button class=rb44 aria-label="Обмен матчем" onclick="ioSheet()">${IC(ICP.cloud,21)}</button>`:!ov&&tab=='team'?`<button class=rb44 aria-label="Добавить игрока" onclick="addF=true;render()">${IC(ICP.plus,21)}</button>`:!ov&&tab=='sum'&&sumData()?`<button class=rb44 aria-label="Поделиться статистикой" onclick="shareMenu('stat')">${IC(ICP.share,20)}</button>`:''))+(!ov&&NAV.length?`<button class=bkc onclick="navBack()">← ${navLbl()}</button>`:'')+(ov?team():V[tab]());if(!ov&&tab=='sch'){if(tst){bindTest();tsDraw()}else if(MT){mtBind();mtDraw();mtHud()}else if(TED){tedBind()}else if(SMODE!='drill'&&SMODE!='test'){bindSch();drawSch()}}if(DET)renderDet();if(!ov&&rec){if(LM=='dyn')dynBall();const q=$('.qch');if(q)q.scrollLeft=q.scrollWidth}drawXY()}
+async function start(){if(BUILD=='test')testInit();await idb();lsTest();list=(await all()).map(normM).filter(Boolean);
  if(!SC.mig){const m=list.find(x=>x.sch&&x.sch.pos&&Object.keys(x.sch.pos).length);if(m){SC.pos={...m.sch.pos,...(SC.pos||{})};if(m.sch.r&&!SC.r)SC.r=m.sch.r;if(m.sch.draw&&!SC.draw)SC.draw=m.sch.draw}SC.mig=1;try{localStorage.setItem('sch',JSON.stringify(SC))}catch(e){}}
  M=list.find(m=>!m.fin)||mkV();if(!db&&!LSOK)setTimeout(()=>sheet(`<h2>Данные не сохраняются</h2><div class=lbl style="margin-top:0">На этом устройстве браузер не даёт приложению память — после закрытия матчи пропадут. Сохраняйте «Экспорт всего» после каждой игры или откройте приложение с вашего сайта.</div><button class="pri wide" style="margin-top:10px" onclick="clMd()">Понятно</button>`),900);let sd=null;try{sd=localStorage.getItem('seeded')}catch(e){}
- if(BUILD!='pwa'&&!list.length&&!M.pl.length&&!sd){seedAll(true);return}render();
+ if(BUILD=='test'){M=mkV();render();testFetch();return}if(BUILD!='pwa'&&!list.length&&!M.pl.length&&!sd){seedAll(true);return}render();
  if(BUILD=='pwa'){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if(list.length&&Date.now()-lastBk()>7*864e5)setTimeout(()=>toast('Давно не было резервной копии — Настройки → «Экспорт всего»'),1200)}}
-if(BUILD=='pwa'&&'serviceWorker' in navigator&&location.protocol!='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if((BUILD=='pwa'||BUILD=='test')&&'serviceWorker' in navigator&&location.protocol!='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 start();
 </script></body></html>
